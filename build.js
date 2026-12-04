@@ -8,6 +8,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(__dirname, 'dist');
 const read = (f) => readFileSync(resolve(__dirname, f), 'utf-8');
 const SITE = 'https://aewaz.com';
+// Last commit date touching these files, so dates only move when the page does
+const changed = (...files) => { try { return execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, { cwd: __dirname }).toString().trim(); } catch { return ''; } };
+const shared = ['sections', 'site.css', 'tokens.css', 'base.css'];
+const svcDate = changed('services.js', 'build.js', ...shared);
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(resolve(outDir, 'services'), { recursive: true });
@@ -18,7 +22,12 @@ const css = read('site.css').replace(/@import url\("\.\/(tokens|base)\.css"\);/g
 const finish = (page) => page.replace('<link href="/site.css" rel="stylesheet" />', () => `<style>${css}</style>`);
 const includes = (page) => page.replace(/<!--\s*include:\s*([\w/.-]+)\s*-->/g, (_, file) => read(file));
 
-writeFileSync(resolve(outDir, 'index.html'), finish(includes(read('index.html'))));
+// FAQPage schema, built from the same Q&A the page shows
+const faqLd = (pairs) => ({ '@type': 'FAQPage', mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+const homeFaqs = [...read('sections/faq.html').matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [text(m[1]), text(m[2])]);
+const homeLd = { '@context': 'https://schema.org', '@id': `${SITE}/#faq`, ...faqLd(homeFaqs) };
+writeFileSync(resolve(outDir, 'index.html'), finish(includes(read('index.html')).replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(homeLd)}</script>\n  </head>`)));
 
 // Service pages: /services/<slug>/ from services.js
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -33,7 +42,9 @@ function head(s, url) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Service', '@id': `${url}#service`, name: s.h1, serviceType: s.nav, description: s.description, url, provider: { '@type': 'ProfessionalService', '@id': `${SITE}/#organization`, name: 'Aewaz Technologies', url: `${SITE}/` }, areaServed: [{ '@type': 'City', name: 'Mumbai' }, { '@type': 'Country', name: 'India' }] },
-      { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'WebPage', '@id': url, url, name: s.title, description: s.description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${url}#service` }, breadcrumb: { '@id': `${url}#breadcrumb` }, ...(svcDate && { dateModified: svcDate }) },
+      { '@id': `${url}#faq`, ...faqLd(s.faqs) },
+      { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
         { '@type': 'ListItem', position: 2, name: s.nav, item: url },
       ] },
@@ -77,7 +88,7 @@ function servicePage(s) {
         <li><span><b>Build.</b> You see working software early and give feedback as we go.</span></li>
         <li><span><b>Launch.</b> We put it live and stay on for fixes and updates.</span></li>
       </ol></div></section>
-      <section class="svcp-sec" aria-labelledby="faq"><div class="container"><h2 id="faq">Questions</h2><dl class="chat body">${s.faqs.map(([q, a]) => `<div><dt><span>You</span>${esc(q)}</dt><dd><img src="/src/images/logo/aewaz.svg" alt="" width="28" height="28" loading="lazy" /><p><span>Aewaz</span>${esc(a)}</p></dd></div>`).join('')}</dl></div></section>
+      <section class="svcp-sec" aria-labelledby="faq"><div class="container"><h2 id="faq">${esc(s.nav)}: common questions</h2><dl class="chat body">${s.faqs.map(([q, a]) => `<div><dt><span>You</span>${esc(q)}</dt><dd><img src="/src/images/logo/aewaz.svg" alt="" width="28" height="28" loading="lazy" /><p><span>Aewaz</span>${esc(a)}</p></dd></div>`).join('')}</dl></div></section>
       <section class="svcp-sec svcp-contact" id="contact" aria-labelledby="talk">
         <div class="container">
           <h2 id="talk">Talk to us</h2>
@@ -102,13 +113,11 @@ for (const s of services) {
 
 // Sitemap, always dated to this build
 // lastmod = the last commit that touched a page's sources, so it only moves when the page does
-const changed = (...files) => { try { return execSync(`git log -1 --format=%cs -- ${files.join(' ')}`, { cwd: __dirname }).toString().trim(); } catch { return ''; } };
 const today = new Date().toISOString().slice(0, 10);
-const shared = ['sections', 'site.css', 'tokens.css', 'base.css'];
 const pages = [
   ['/', changed('index.html', ...shared)],
   ['/privacy-policy', changed('privacy-policy.html', 'sections/footer.html')],
-  ...services.map((s) => [`/services/${s.slug}`, changed('services.js', 'build.js', ...shared)]),
+  ...services.map((s) => [`/services/${s.slug}`, svcDate]),
 ];
 writeFileSync(
   resolve(outDir, 'sitemap.xml'),

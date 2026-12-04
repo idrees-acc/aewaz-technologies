@@ -10,7 +10,7 @@ export const services = [
     title: 'Website Development Company in Mumbai | Aewaz Technologies',
     description: 'Fast, search-ready business websites built in Mumbai with React, Next.js and Angular. Server-side rendered, mobile-first and supported after launch.',
     h1: 'Website development in Mumbai',
-    lede: 'We design and build fast websites for Mumbai businesses. Pages are server-side rendered so Google can read them, they work well on phones, and the same team looks after them once they are live.',
+    lede: 'Aewaz Technologies designs and builds fast websites for Mumbai businesses. Pages are server-side rendered so Google can read them, they work well on phones, and the same team looks after them once they are live.',
     facts: [['Timeline', 'A few weeks for a business site'], ['Price', quote], ['Built with', 'Next.js, Angular, Node.js'], ['After launch', 'Fixes, updates, monitoring']],
     includes: [
       ['Design around your customers', 'laid out for what people come to find, not a template'],
@@ -41,7 +41,7 @@ export const services = [
     title: 'SaaS Development Company in Mumbai | Aewaz Technologies',
     description: 'End-to-end SaaS product development in Mumbai: architecture, authentication, billing, dashboards, deployment and scaling with Node.js and micro-frontends.',
     h1: 'SaaS product development',
-    lede: 'We take a software product from idea to paying users: architecture, sign-in, billing, dashboards, deployment and scaling. Our founder brings 12+ years of engineering on high-traffic, regulated platforms.',
+    lede: 'Aewaz Technologies takes a software product from idea to paying users: architecture, sign-in, billing, dashboards, deployment and scaling. Our founder brings 12+ years of engineering on high-traffic, regulated platforms.',
     facts: [['Timeline', 'Set in the quote, by scope'], ['Price', quote], ['Built with', 'Node.js, React, Angular, PostgreSQL'], ['After launch', 'Scaling, monitoring, new features']],
     includes: [
       ['Architecture that can grow', 'microservices and micro-frontends where they pay off, a simple monolith where they don’t'],
@@ -63,7 +63,7 @@ export const services = [
     title: 'E-commerce Website Development in Mumbai | Aewaz Technologies',
     description: 'Secure online stores built in Mumbai with payment integration and inventory management, on Magento, PHP or a custom stack. Quote after one call.',
     h1: 'E-commerce development',
-    lede: 'We build secure online stores with payments and inventory management, on Magento or a custom stack, set up so your products can be found on Google.',
+    lede: 'Aewaz Technologies builds secure online stores with payments and inventory management, on Magento or a custom stack, set up so your products can be found on Google.',
     facts: [['Timeline', 'Set in the quote, by catalogue size'], ['Price', quote], ['Built with', 'Magento, PHP, Next.js'], ['After launch', 'Updates, security patches, support']],
     includes: [
       ['Store design', 'product, category and checkout pages built for phones first'],
@@ -85,7 +85,7 @@ export const services = [
     title: 'API Development & Integration Services | Aewaz Technologies',
     description: 'Custom REST and GraphQL APIs, third-party integrations and microservices built in Mumbai with Node.js, Express.js and MongoDB.',
     h1: 'API development and integrations',
-    lede: 'We build REST and GraphQL APIs, connect the tools your business already uses, and split growing systems into services that can be changed safely.',
+    lede: 'Aewaz Technologies builds REST and GraphQL APIs, connects the tools your business already uses, and splits growing systems into services that can be changed safely.',
     facts: [['Timeline', 'Set in the quote, by scope'], ['Price', quote], ['Built with', 'Node.js, Express.js, GraphQL, MongoDB'], ['After launch', 'Monitoring, fixes, versioning']],
     includes: [
       ['REST and GraphQL APIs', 'designed around how your apps actually use the data'],
@@ -107,7 +107,7 @@ export const services = [
     title: 'Cloud & DevOps Services in Mumbai | Aewaz Technologies',
     description: 'Cloud infrastructure, CI/CD pipelines and migrations on AWS, Google Cloud and Azure, set up in Mumbai for performance and cost. Kubernetes and Jenkins.',
     h1: 'Cloud and DevOps',
-    lede: 'We set up and run cloud infrastructure on AWS, Google Cloud and Azure, build the pipelines that ship your code safely, and move existing systems to the cloud.',
+    lede: 'Aewaz Technologies sets up and runs cloud infrastructure on AWS, Google Cloud and Azure, builds the pipelines that ship your code safely, and moves existing systems to the cloud.',
     facts: [['Timeline', 'Set in the quote, by scope'], ['Price', quote], ['Platforms', 'AWS, Google Cloud, Azure'], ['After launch', 'Monitoring, cost reviews, updates']],
     includes: [
       ['Cloud setup', 'accounts, networks, servers and databases configured properly'],
@@ -129,7 +129,7 @@ export const services = [
     title: 'Technical SEO & Speed Optimisation | Aewaz Technologies',
     description: 'Technical SEO and Lighthouse score optimisation in Mumbai: server-side rendering, structured data, crawlable architecture and Core Web Vitals.',
     h1: 'Technical SEO and performance',
-    lede: 'We fix SEO in the code: server-side rendering, structured data and crawlable pages, then tune Core Web Vitals until every Lighthouse category is green. This site scores 100 in all four.',
+    lede: 'Aewaz Technologies fixes SEO in the code: server-side rendering, structured data and crawlable pages, then tunes Core Web Vitals until every Lighthouse category is green. This site scores 100 in all four.',
     facts: [['Timeline', 'Audit first, fixes in the quote'], ['Price', quote], ['Tools', 'Lighthouse, Search Console, Schema.org'], ['Proof', 'This site: Lighthouse 100 / 100 / 100 / 100']],
     includes: [
       ['Technical audit', 'crawling, indexing, canonicals, sitemaps and redirects checked'],
@@ -152,7 +152,7 @@ export const services = [
     title: 'Website Security & Support in Mumbai | Aewaz Technologies',
     description: 'Monitoring, bug fixes and performance tuning after launch, plus security hardening that closes VAPT and red-team findings. OWASP Top 10.',
     h1: 'Security and software support',
-    lede: 'We keep your software running after launch, and close the security findings from VAPT and red-team reports before they reach production. Our founder has done security work for a non-banking finance company (NBFC).',
+    lede: 'Aewaz Technologies keeps your software running after launch, and closes the security findings from VAPT and red-team reports before they reach production. Our founder has done security work for a non-banking finance company (NBFC).',
     facts: [['Timeline', 'Ongoing, or per audit report'], ['Price', quote], ['Standards', 'OWASP Top 10'], ['Covers', 'Websites, apps, APIs']],
     includes: [
       ['VAPT remediation', 'fixes for each finding in your vulnerability assessment report'],
