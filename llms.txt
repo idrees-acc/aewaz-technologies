@@ -14,7 +14,7 @@
 
 ## Work and proof
 
-- [Selected work](https://aewaz.com/#work): websites for RV Events, Gemman Enterprises, Nafees Biryani (biryani and Dawoodi Bohra cuisine in Malad East, Mumbai), Extreme Blinds, Ameen Steels and Shree Raj Decorators; in UAT: Saifee Lab (pathology lab, Andheri East) and Toutle Space (meeting room booking portal)
+- [Selected work](https://aewaz.com/#work): websites for RV Events, Gemman Enterprises, Nafees Biryani (biryani and Dawoodi Bohra cuisine in Malad East, Mumbai), Extreme Blinds, Ameen Steels and Shree Raj Decorators; in UAT: Saifee Lab (pathology lab, Andheri East), Toutle Space (meeting room booking portal) and Extreme Interior Work (home interior design and execution, Mumbai)
 - [Client testimonials](https://aewaz.com/#testimonials)
 - [Lighthouse scorecard](https://aewaz.com/#proof-title): this site's own scores, measured with Lighthouse 12
 
@@ -35,6 +35,6 @@
 ## Key facts
 
 - Founded 2024; the founder has 12+ years of engineering on high-traffic, regulated platforms, including security work for a non-banking finance company (NBFC)
-- 6 client sites live, 2 in UAT
+- 6 client sites live, 3 in UAT
 - aewaz.com scores 100 in all four Lighthouse categories (Lighthouse 12)
 - [Frequently asked questions](https://aewaz.com/#faq)
