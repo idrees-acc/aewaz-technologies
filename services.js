@@ -7,9 +7,9 @@ export const services = [
   {
     slug: 'web-development',
     nav: 'Websites',
-    title: 'Website Development Company in Mumbai | Aewaz Technologies',
+    title: 'Website Design & Development Company in Mumbai | Aewaz Technologies',
     description: 'Fast, search-ready business websites built in Mumbai with React, Next.js and Angular. Server-side rendered, mobile-first and supported after launch.',
-    h1: 'Website development in Mumbai',
+    h1: 'Website design and development in Mumbai',
     lede: 'Aewaz Technologies designs and builds fast websites for Mumbai businesses. Pages are server-side rendered so Google can read them, they work well on phones, and the same team looks after them once they are live.',
     facts: [['Timeline', 'A few weeks for a business site'], ['Price', quote], ['Built with', 'Next.js, Angular, Node.js'], ['After launch', 'Fixes, updates, monitoring']],
     includes: [
@@ -38,9 +38,9 @@ export const services = [
   {
     slug: 'saas-development',
     nav: 'SaaS products',
-    title: 'SaaS Development Company in Mumbai | Aewaz Technologies',
+    title: 'SaaS Development Company in India | Aewaz Technologies',
     description: 'End-to-end SaaS product development in Mumbai: architecture, authentication, billing, dashboards, deployment and scaling with Node.js and micro-frontends.',
-    h1: 'SaaS product development',
+    h1: 'SaaS product development in India',
     lede: 'Aewaz Technologies takes a software product from idea to paying users: architecture, sign-in, billing, dashboards, deployment and scaling. Our founder brings 12+ years of engineering on high-traffic, regulated platforms.',
     facts: [['Timeline', 'Set in the quote, by scope'], ['Price', quote], ['Built with', 'Node.js, React, Angular, PostgreSQL'], ['After launch', 'Scaling, monitoring, new features']],
     includes: [
@@ -51,6 +51,7 @@ export const services = [
       ['Deployment', 'CI/CD pipelines and cloud hosting from the first release'],
       ['Testing', 'automated tests with Jest so new features don’t break old ones'],
     ],
+    work: [['Toutle Space', 'Meeting room booking portal with access-code sign-in, in UAT', 'https://toutle-room-portal.vercel.app/']],
     faqs: [
       ['Can you build an MVP first?', 'Yes. We scope the smallest version that proves the idea, then plan what comes next. Both are in the written quote.'],
       ['Who owns the code?', 'You do. The code, accounts and cloud infrastructure are set up in your name.'],
@@ -62,7 +63,7 @@ export const services = [
     nav: 'E-commerce',
     title: 'E-commerce Website Development in Mumbai | Aewaz Technologies',
     description: 'Secure online stores built in Mumbai with payment integration and inventory management, on Magento, PHP or a custom stack. Quote after one call.',
-    h1: 'E-commerce development',
+    h1: 'E-commerce website development in Mumbai',
     lede: 'Aewaz Technologies builds secure online stores with payments and inventory management, on Magento or a custom stack, set up so your products can be found on Google.',
     facts: [['Timeline', 'Set in the quote, by catalogue size'], ['Price', quote], ['Built with', 'Magento, PHP, Next.js'], ['After launch', 'Updates, security patches, support']],
     includes: [
@@ -82,9 +83,9 @@ export const services = [
   {
     slug: 'api-development',
     nav: 'APIs & integrations',
-    title: 'API Development & Integration Services | Aewaz Technologies',
+    title: 'API Development & Integrations in Mumbai | Aewaz Technologies',
     description: 'Custom REST and GraphQL APIs, third-party integrations and microservices built in Mumbai with Node.js, Express.js and MongoDB.',
-    h1: 'API development and integrations',
+    h1: 'API development and integrations in Mumbai',
     lede: 'Aewaz Technologies builds REST and GraphQL APIs, connects the tools your business already uses, and splits growing systems into services that can be changed safely.',
     facts: [['Timeline', 'Set in the quote, by scope'], ['Price', quote], ['Built with', 'Node.js, Express.js, GraphQL, MongoDB'], ['After launch', 'Monitoring, fixes, versioning']],
     includes: [
@@ -126,9 +127,9 @@ export const services = [
   {
     slug: 'seo-performance',
     nav: 'SEO & performance',
-    title: 'Technical SEO & Speed Optimisation | Aewaz Technologies',
+    title: 'Technical SEO Services in Mumbai | Aewaz Technologies',
     description: 'Technical SEO and Lighthouse score optimisation in Mumbai: server-side rendering, structured data, crawlable architecture and Core Web Vitals.',
-    h1: 'Technical SEO and performance',
+    h1: 'Technical SEO services in Mumbai',
     lede: 'Aewaz Technologies fixes SEO in the code: server-side rendering, structured data and crawlable pages, then tunes Core Web Vitals until every Lighthouse category is green. This site scores 100 in all four.',
     facts: [['Timeline', 'Audit first, fixes in the quote'], ['Price', quote], ['Tools', 'Lighthouse, Search Console, Schema.org'], ['Proof', 'This site: Lighthouse 100 / 100 / 100 / 100']],
     includes: [
@@ -162,6 +163,7 @@ export const services = [
       ['Bug fixes and updates', 'dependencies, frameworks and security patches kept current'],
       ['Performance tuning', 'slow pages and queries found and fixed'],
     ],
+    work: [['RV Events', 'Ongoing support for their corporate site and event pages', 'https://rvevents.org/']],
     faqs: [
       ['Can you fix findings from our VAPT report?', 'Yes. Send the report; we estimate each fix and close them in priority order.'],
       ['Do you support software you did not build?', 'Yes. We review the code first, then agree what we look after.'],

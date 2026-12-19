@@ -26,7 +26,7 @@ const includes = (page) => page.replace(/<!--\s*include:\s*([\w/.-]+)\s*-->/g, (
 const faqLd = (pairs) => ({ '@type': 'FAQPage', mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
 const homeFaqs = [...read('sections/faq.html').matchAll(/<dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd>/g)].map((m) => [text(m[1]), text(m[2])]);
-const homeLd = { '@context': 'https://schema.org', '@id': `${SITE}/#faq`, ...faqLd(homeFaqs) };
+const homeLd = { '@context': 'https://schema.org', '@id': `${SITE}/#faq`, ...faqLd(homeFaqs), isPartOf: { '@id': `${SITE}/#webpage` } };
 writeFileSync(resolve(outDir, 'index.html'), finish(includes(read('index.html')).replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(homeLd)}</script>\n  </head>`)));
 
 // Service pages: /services/<slug>/ from services.js
@@ -82,6 +82,7 @@ function servicePage(s) {
       </section>
       <section class="svcp-sec" aria-labelledby="inc"><div class="container"><h2 id="inc">What&rsquo;s included</h2><ul class="incl body">${s.includes.map(([h, p]) => `<li><b>${esc(h)}</b>: ${esc(p)}.</li>`).join('')}</ul></div></section>
       ${s.work ? `<section class="svcp-sec" aria-labelledby="work"><div class="container"><h2 id="work">Recent work</h2><ul class="wlist body">${s.work.map(([n, d, u]) => `<li><a href="${u}"${u.startsWith(SITE) ? '' : ' target="_blank" rel="noopener"'}>${esc(n)}${u.startsWith(SITE) ? '' : '<span class="sr-only"> (opens in a new tab)</span>'}</a><span>${esc(d)}</span></li>`).join('')}</ul></div></section>` : ''}
+      <section class="svcp-sec" aria-labelledby="rel"><div class="container"><h2 id="rel">Related services</h2><ul class="wlist body">${services.filter((o) => o !== s).map((o) => `<li><a href="/services/${o.slug}">${esc(o.nav)}</a><span>${esc(o.h1)}</span></li>`).join('')}</ul></div></section>
       <section class="svcp-sec" aria-labelledby="how"><div class="container"><h2 id="how">How it works</h2><ol class="plain-steps body">
         <li><span><b>Call.</b> A 30-minute call or WhatsApp chat about what you need.</span></li>
         <li><span><b>Quote.</b> A written scope, timeline and price before work starts.</span></li>
