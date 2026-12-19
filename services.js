@@ -21,7 +21,7 @@ export const services = [
       ['Launch and support', 'hosting, analytics, fixes and updates after go-live'],
     ],
     work: [
-      ['RV Events', 'Corporate site with a proposal request flow', 'https://rvevents.org/'],
+      ['RV Events', 'Corporate site with a proposal request flow and event landing pages', 'https://rvevents.org/'],
       ['Gemman Enterprises', 'Product showcase for the packaged water industry', 'https://gemman.in/'],
       ['Nafees Biryani', 'Restaurant site with Swiggy and Zomato ordering', 'https://nafeesbiryani.in/'],
       ['Extreme Blinds', 'Product site for custom blinds in Kandivali', 'https://extremeblinds.in/'],
