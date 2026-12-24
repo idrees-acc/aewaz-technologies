@@ -42,7 +42,7 @@ function head(s, url) {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Service', '@id': `${url}#service`, name: s.h1, serviceType: s.nav, description: s.description, url, provider: { '@type': 'ProfessionalService', '@id': `${SITE}/#organization`, name: 'Aewaz Technologies', url: `${SITE}/` }, areaServed: [{ '@type': 'City', name: 'Mumbai' }, { '@type': 'Country', name: 'India' }] },
-      { '@type': 'WebPage', '@id': url, url, name: s.title, description: s.description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${url}#service` }, breadcrumb: { '@id': `${url}#breadcrumb` }, ...(svcDate && { dateModified: svcDate }) },
+      { '@type': 'WebPage', '@id': url, url, name: s.title, description: s.description, inLanguage: 'en', isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${url}#service` }, primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/src/images/og-image.jpg`, width: 1200, height: 630 }, breadcrumb: { '@id': `${url}#breadcrumb` }, ...(svcDate && { dateModified: svcDate }) },
       { '@id': `${url}#faq`, ...faqLd(s.faqs) },
       { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },

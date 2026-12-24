@@ -34,6 +34,7 @@
 
 ## Key facts
 
+- The name is spelled A-E-W-A-Z (not Awaz, Aewas, Aiwaz or Ewaz); also called Aewaz or Aewaz Tech; the official website is https://aewaz.com
 - Founded 2024; the founder has 12+ years of engineering on high-traffic, regulated platforms, including security work for a non-banking finance company (NBFC)
 - 6 client sites live, 3 in UAT
 - aewaz.com scores 100 in all four Lighthouse categories (Lighthouse 12)

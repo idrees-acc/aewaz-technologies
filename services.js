@@ -7,7 +7,7 @@ export const services = [
   {
     slug: 'web-development',
     nav: 'Websites',
-    title: 'Website Design & Development Company in Mumbai | Aewaz Technologies',
+    title: 'Website Design and Development Company in Mumbai | Aewaz Technologies',
     description: 'Fast, search-ready business websites built in Mumbai with React, Next.js and Angular. Server-side rendered, mobile-first and supported after launch.',
     h1: 'Website design and development in Mumbai',
     lede: 'Aewaz Technologies designs and builds fast websites for Mumbai businesses. Pages are server-side rendered so Google can read them, they work well on phones, and the same team looks after them once they are live.',
@@ -26,7 +26,7 @@ export const services = [
       ['Nafees Biryani', 'Restaurant site with Swiggy and Zomato ordering', 'https://nafeesbiryani.in/'],
       ['Extreme Blinds', 'Product site for custom blinds in Kandivali', 'https://extremeblinds.in/'],
       ['Ameen Steels', 'Catalogue site for a steel stockist and exporter', 'https://ameensteels.com/'],
-      ['Shree Raj Decorators', 'Portfolio site for an event lighting decorator', 'https://idrees-acc.github.io/shree-raj-decorators/'],
+      ['Shree Raj Decorators', 'Portfolio site for an event lighting decorator', 'https://aewaz.com/#work'],
     ],
     faqs: [
       ['How much does a website cost?', 'It depends on pages and features. After a short call we send a written quote, so you know the price before any work starts.'],
@@ -83,7 +83,7 @@ export const services = [
   {
     slug: 'api-development',
     nav: 'APIs & integrations',
-    title: 'API Development & Integrations in Mumbai | Aewaz Technologies',
+    title: 'API Development and Integrations in Mumbai | Aewaz Technologies',
     description: 'Custom REST and GraphQL APIs, third-party integrations and microservices built in Mumbai with Node.js, Express.js and MongoDB.',
     h1: 'API development and integrations in Mumbai',
     lede: 'Aewaz Technologies builds REST and GraphQL APIs, connects the tools your business already uses, and splits growing systems into services that can be changed safely.',
@@ -105,7 +105,7 @@ export const services = [
   {
     slug: 'cloud-devops',
     nav: 'Cloud & DevOps',
-    title: 'Cloud & DevOps Services in Mumbai | Aewaz Technologies',
+    title: 'Cloud and DevOps Services in Mumbai | Aewaz Technologies',
     description: 'Cloud infrastructure, CI/CD pipelines and migrations on AWS, Google Cloud and Azure, set up in Mumbai for performance and cost. Kubernetes and Jenkins.',
     h1: 'Cloud and DevOps',
     lede: 'Aewaz Technologies sets up and runs cloud infrastructure on AWS, Google Cloud and Azure, builds the pipelines that ship your code safely, and moves existing systems to the cloud.',
@@ -150,7 +150,7 @@ export const services = [
   {
     slug: 'security-support',
     nav: 'Security & support',
-    title: 'Website Security & Support in Mumbai | Aewaz Technologies',
+    title: 'Website Security and Support in Mumbai | Aewaz Technologies',
     description: 'Monitoring, bug fixes and performance tuning after launch, plus security hardening that closes VAPT and red-team findings. OWASP Top 10.',
     h1: 'Security and software support',
     lede: 'Aewaz Technologies keeps your software running after launch, and closes the security findings from VAPT and red-team reports before they reach production. Our founder has done security work for a non-banking finance company (NBFC).',
