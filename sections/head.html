@@ -48,7 +48,6 @@
     </script>
     <link rel="preload" href="/src/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link href="/site.css" rel="stylesheet" />
     <!-- Canonical URL -->
     <link rel="canonical" href="https://aewaz.com/" />
 
@@ -91,6 +90,8 @@
     />
 
     <!-- Structured Data: one business entity + website (validated JSON) -->
+    <!-- After the sharing tags: this is inlined (about 36 KB), and link previews should not have to read past it -->
+    <link href="/site.css" rel="stylesheet" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
