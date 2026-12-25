@@ -20,7 +20,7 @@ mkdirSync(resolve(outDir, 'services'), { recursive: true });
 // tokens.css and base.css are @imported for dev; the build inlines them in place
 const css = read('site.css').replace(/@import url\("\.\/(tokens|base)\.css"\);/g, (_, f) => read(`${f}.css`));
 const finish = (page) => page.replace('<link href="/site.css" rel="stylesheet" />', () => `<style>${css}</style>`);
-const includes = (page) => page.replace(/<!--\s*include:\s*([\w/.-]+)\s*-->/g, (_, file) => read(file));
+const includes = (page) => page.replace(/<!--\s*include:\s*([\w/.-]+)\s*-->/g, (_, file) => includes(read(file)));
 
 // FAQPage schema, built from the same Q&A the page shows
 const faqLd = (pairs) => ({ '@type': 'FAQPage', mainEntity: pairs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
@@ -37,8 +37,7 @@ const header = toHome(read('sections/header.html'));
 const footer = toHome(read('sections/footer.html'));
 const scripts = read('sections/scripts.html');
 
-function head(s, url) {
-  const ld = {
+const serviceLd = (s, url) => ({
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'Service', '@id': `${url}#service`, name: s.h1, serviceType: s.nav, description: s.description, url, provider: { '@type': 'ProfessionalService', '@id': `${SITE}/#organization`, name: 'Aewaz Technologies', url: `${SITE}/` }, areaServed: [{ '@type': 'City', name: 'Mumbai' }, { '@type': 'Country', name: 'India' }] },
@@ -49,7 +48,9 @@ function head(s, url) {
         { '@type': 'ListItem', position: 2, name: s.nav, item: url },
       ] },
     ],
-  };
+  });
+
+function head(s, url, ld) {
   const t = esc(s.title), d = esc(s.description);
   return read('sections/head.html')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
@@ -101,7 +102,7 @@ function servicePage(s) {
         </div>
       </section>
     </main>`;
-  return finish(`<!DOCTYPE html>\n<html lang="en">\n${head(s, url)}\n  <body>\n${header}${body}\n${footer}${scripts}  </body>\n</html>\n`);
+  return finish(`<!DOCTYPE html>\n<html lang="en">\n${head(s, url, serviceLd(s, url))}\n  <body>\n${header}${body}\n${footer}${scripts}  </body>\n</html>\n`);
 }
 
 // Served at /privacy-policy: GitHub Pages (and the preview server) resolve extensionless paths to .html
@@ -112,12 +113,33 @@ for (const s of services) {
   writeFileSync(resolve(outDir, 'services', `${s.slug}.html`), servicePage(s));
 }
 
+// Interactive pages: play/<slug>.html, served at /<slug>. They bring their own look, so no site header or footer
+const plays = [
+  { slug: 'play', ga: 'G-QQ4Y5C3DQZ', type: 'CollectionPage', color: '#10203f', font: 'yatra-one-devanagari', title: 'Stuck in Mumbai Traffic? Play Something. | Aewaz', alt: 'Marathi and English sign asking if you are stuck in Mumbai traffic, above a vada pav stall, rickshaw, bus and taxi', description: 'मुंबईच्या ट्रॅफिकमध्ये अडकलात? काहीतरी वाजवा! Paint your name on a truck and press the horn, or make a beat from the local train, taxi and dhol. Free, no sign-up.' },
+  { slug: 'horn-ok-please', ga: 'G-HPRY7D9947', color: '#17625c', font: 'yatra-one-latin', title: 'Horn OK Please: Meaning, and Paint Your Own Truck | Aewaz', alt: 'Hand-painted Indian truck with Horn OK Please and a name on the back', description: 'What Horn OK Please means on Indian trucks, and a free tool to paint your name or shop on one, press the horn and share the picture.' },
+  { slug: 'mumbai-ki-awaaz', ga: 'G-YZC51WT8F0', color: '#10203f', font: 'yatra-one-devanagari', title: 'Mumbai ki Awaaz: Make a Beat From Mumbai Sounds | Aewaz', alt: 'Mumbai street scene with a local train, taxi, BEST bus and buttons for city sounds', description: 'Mix the local train, kaali peeli taxi, BEST bus, vada pav and dhol tasha into your own Mumbai beat, then share it. Free, no sign-up.' },
+];
+for (const p of plays) {
+  const url = `${SITE}/${p.slug}`, img = `${SITE}/src/images/play/${p.slug}.jpg`;
+  const ld = { '@context': 'https://schema.org', '@type': p.type || 'WebApplication', '@id': `${url}#app`, name: p.title.split(/:| \|/)[0], description: p.description, url, image: img, inLanguage: ['en', 'hi', 'mr'], isAccessibleForFree: true, isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Aewaz Technologies', url: `${SITE}/` }, ...(p.type && { hasPart: ['horn-ok-please', 'mumbai-ki-awaaz'].map((g) => ({ '@id': `${SITE}/${g}#app` })) }), ...(!p.type && { offers: { '@type': 'Offer', price: 0, priceCurrency: 'INR' }, applicationCategory: 'EntertainmentApplication', operatingSystem: 'Any' }) };
+  const h = finish(head(p, url, ld))
+    .replaceAll(`${SITE}/src/images/og-image.jpg`, img)
+    .replace(/(og:image:alt"\s+content=")[^"]*/, `$1${esc(p.alt)}`)
+    .replace(/(name="theme-color" content=")[^"]*/, `$1${p.color}`)
+    .replace('/src/fonts/funnel-display.woff2" as', `/src/fonts/${p.font}.woff2" as`)
+    // Each page reports to its own Analytics property; Tag Manager picks up the same gtag events for the aewaz.com one, so don't push them twice
+    .replace('</head>', () => `<style>${read('play/shared.css')}</style>\n    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${p.ga}"); const track = (name) => { gtag("event", "cta_" + name, { send_to: "${p.ga}" }); };</script>\n  </head>`);
+  const body = includes(read(`play/${p.slug}.html`)).replace('/* include: play/sounds.js */', () => read('play/sounds.js'));
+  writeFileSync(resolve(outDir, `${p.slug}.html`), `<!DOCTYPE html>\n<html lang="en">\n${h}\n  <body>\n${body}  </body>\n</html>\n`);
+}
+
 // Sitemap, always dated to this build
 // lastmod = the last commit that touched a page's sources, so it only moves when the page does
 const today = new Date().toISOString().slice(0, 10);
 const pages = [
   ['/', changed('index.html', ...shared)],
   ['/privacy-policy', changed('privacy-policy.html', 'sections/footer.html')],
+  ...plays.map((p) => [`/${p.slug}`, changed(`play/${p.slug}.html`, 'play/sounds.js', 'play/shared.css')]),
   ...services.map((s) => [`/services/${s.slug}`, svcDate]),
 ];
 writeFileSync(

@@ -116,6 +116,7 @@
           else if (a.hostname === "wa.me") name = "contact_whatsapp";
           else if (href.charAt(0) === "#") name = "cta_" + href.slice(1);
           else if (a.hostname !== location.hostname) name = "visit_client_site";
+          else if (a.closest("#play, .ride")) name = "cta_open_play_page";
           else return;
           var card = a.closest("article, li");
           var h = card && card.querySelector("h3");

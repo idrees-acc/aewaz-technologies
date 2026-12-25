@@ -1,0 +1,413 @@
+<style>
+body { --wall: #17625c; --ink: #1c100d; --cream: #fff4d0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") var(--wall); color: var(--cream); }
+.bar img { filter: brightness(0) invert(1); }
+.play { max-width: 1366px; margin: auto; padding: 0 var(--gutter) 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 0 56px; }
+.intro { grid-column: 1 / -1; grid-row: 1; }
+.controls { grid-column: 1; grid-row: 2; }
+h1 { max-width: none; font-size: calc((min(100vw, 1366px) - 2 * var(--gutter)) / 7.9); line-height: .95; white-space: nowrap; color: #ffd23c; text-shadow: .02em .02em 0 #a81218, .045em .045em 0 var(--ink); }
+.intro p { max-width: 26ch; margin-top: 24px; font: 400 1.6rem/1.25 "Yatra One", var(--font-display); }
+.who { max-width: 640px; margin-top: 28px; }
+.stage { grid-column: 2; grid-row: 1 / span 2; align-self: start; position: sticky; top: 12px; margin-top: calc(min(100vw, 1366px) * .115); }
+#truck { display: block; width: 100%; max-height: calc(100svh - 24px); object-fit: contain; rotate: 1.2deg; }
+.controls { margin-top: 28px; }
+.shake { animation: shake .09s linear 5 alternate; }
+@keyframes shake { from { transform: translate(-3px, 2px) rotate(-.3deg); } to { transform: translate(3px, -2px) rotate(.3deg); } }
+.cta { display: flex; gap: 16px; max-width: 640px; }
+.horn { flex: 1 1 0; min-width: 0; padding: 0 12px; line-height: 1.1; min-height: 88px; rotate: -1.2deg; border: 4px solid var(--ink); border-radius: 22px; background: #a81218; color: #ffe9a8; font-size: 2rem; cursor: pointer; box-shadow: 0 8px 0 var(--ink); touch-action: manipulation; }
+.horn:hover { background: #bd1820; }
+.share { rotate: 1deg; background: #25d366; color: var(--ink); font-size: 1.625rem; }
+.share:hover { background: #3be07a; }
+#hint { margin-top: 20px; }
+.horn:active { transform: translateY(7px); box-shadow: 0 1px 0 var(--ink); }
+form { display: grid; gap: 22px; max-width: 640px; margin-top: 36px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .f label { display: block; padding: 0; margin-bottom: 8px; font: 400 1.25rem/1.3 "Yatra One", var(--font-display); }
+.f input { width: 100%; min-height: 60px; padding: 0 20px; border: 3px solid var(--ink); border-radius: 18px; background: var(--cream); color: var(--ink); font: 400 1.5rem "Yatra One", var(--font-body); color-scheme: light; box-shadow: inset 0 3px 0 rgba(28, 16, 13, .14); }
+.opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.opts label { position: relative; cursor: pointer; }
+.opts input { position: absolute; z-index: 1; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opts span { display: flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--cream); border-radius: 16px; font-weight: 600; transition: background-color .2s; }
+.opts label:hover :not(:checked) + span { background: #0f4a45; }
+.opts label :checked + span { background: #ffd23c; border-color: #ffd23c; color: var(--ink); }
+/* Paint choices are little name boards in the truck's own colours */
+#paints span, #paints label:hover span { min-width: 108px; min-height: 60px; justify-content: center; border: 5px solid var(--a); border-radius: 16px; background: linear-gradient(160deg, rgba(255, 240, 205, .2), transparent 45%, rgba(25, 8, 10, .3)) var(--c); box-shadow: inset 0 0 0 2px #ffc629, 0 0 0 2px var(--ink), 0 5px 0 2px var(--ink); color: #fff0c2; font: 400 1.375rem/1 "Yatra One", var(--font-body); text-shadow: 2px 2px 0 var(--ink); transition: transform .2s var(--ease-out); }
+#paints { gap: 14px 16px; padding: 2px 2px 8px; }
+#paints label:hover span { transform: translateY(-2px); }
+#paints :checked + span { transform: translateY(3px); box-shadow: inset 0 0 0 2px #ffc629, 0 0 0 2px var(--ink), 0 0 0 6px #ffd23c; }
+#paints :checked + span::before { content: "✓" / ""; margin-right: 8px; font-family: var(--font-body); font-weight: 800; }
+.opts :focus-visible + span, .play button:focus-visible, .f input:focus-visible, .wa:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.row button, .again { min-height: 52px; padding: 0 22px; border: 2px solid var(--cream); border-radius: 16px; background: transparent; color: var(--cream); font-weight: 700; cursor: pointer; }
+.row button:hover, .again:hover { background: #0f4a45; }
+.row .main { background: var(--cream); color: var(--ink); } .row .main:hover { background: #fff; }
+.play .wa { border-radius: 16px; }
+.again { min-height: 46px; margin-top: 10px; }
+.note { font-size: .9375rem; }
+#status { min-height: 1.5em; font-weight: 600; }
+@media (max-width: 50rem) {
+  .play { grid-template-columns: minmax(0, 1fr); }
+  .intro, .stage, .controls { grid-column: 1; grid-row: auto; }
+  .intro p { max-width: none; margin-top: 8px; font-size: 1.125rem; } .who { margin-top: 14px; } .who legend { margin-bottom: 6px; font-size: 1.125rem; } .who .opts { gap: 8px; } .who span { min-height: 44px; padding: 0 13px; border-radius: 14px; }
+  .stage { top: 0; z-index: 2; margin: 8px calc(-1 * var(--gutter)) 0; padding-block: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E") var(--wall); }
+  #truck { height: 44svh; }
+  .controls { margin-top: 10px; } .cta { gap: 10px; } .horn { font-size: 1.5rem; min-height: 68px; border-radius: 18px; rotate: none; } .share { font-size: 1.25rem; }
+  form { margin-top: 28px; } #paints { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a href="/"><img src="/src/images/logo/aewaz.svg" alt="" width="32" height="32" />Aewaz</a><a href="/mumbai-ki-awaaz">Mumbai ki Awaaz</a></header>
+<main id="main" class="play">
+  <div class="intro">
+    <h1>Horn OK Please</h1>
+    <p>Indian trucks wear their owner&rsquo;s name and a line to live by. Now it&rsquo;s your turn.</p>
+    <fieldset class="who"><legend>Who is this truck for?</legend><div class="opts" id="who"></div></fieldset>
+  </div>
+  <div class="stage"><canvas id="truck" width="1080" height="1190" role="img" aria-label="The painted back of a truck"></canvas></div>
+  <div class="controls">
+    <div class="cta"><button class="horn paint" id="horn" type="button">Press horn</button><button class="horn paint share" id="share" type="button">Share on WhatsApp</button></div>
+    <p class="note" id="hint" hidden>We copy your truck picture and open WhatsApp. Pick a chat and paste it.</p>
+    <form id="form">
+      <div class="f"><label for="name" id="name-label">Your shop&rsquo;s name</label><input id="name" maxlength="28" value="Aapki Dukaan" autocomplete="off" /></div>
+      <div class="f"><label for="line">Line at the bottom</label><input id="line" maxlength="44" value="बुरी नज़र वाले, तेरा भी भला" autocomplete="off" /><button class="again" id="next" type="button">Give me another line</button></div>
+      <div class="f"><label for="plate">Number plate</label><input id="plate" maxlength="13" value="MH 02 AEWAZ" autocomplete="off" /></div>
+      <fieldset><legend>Paint</legend><div class="opts" id="paints"></div></fieldset>
+      <fieldset><legend>Painting</legend><div class="opts">
+        <label><input type="radio" name="motif" value="peacock" checked /><span>Mor</span></label>
+        <label><input type="radio" name="motif" value="flower" /><span>Genda phool</span></label>
+        <label><input type="radio" name="motif" value="chai" /><span>Cutting chai</span></label>
+      </div></fieldset>
+      <fieldset><legend>Horn</legend><div class="opts">
+        <label><input type="radio" name="hornType" value="pom" checked /><span>Pom pom</span></label>
+        <label><input type="radio" name="hornType" value="tune" /><span>Highway tune</span></label>
+        <label><input type="radio" name="hornType" value="bhopu" /><span>Bhopu</span></label>
+      </div></fieldset>
+      <div class="row"><button class="main" id="send" type="submit">Copy my truck</button><a class="wa" id="wa" target="_blank" rel="noopener" hidden>Share on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a><button id="radio" type="button" aria-pressed="false">Truck radio: off</button></div>
+      <p id="status" role="status"></p>
+      <p class="note">Your truck is painted on your own device. We don&rsquo;t save what you type.</p>
+    </form>
+  </div>
+</main>
+<section class="answers" aria-label="About Horn OK Please">
+  <h2>What does “Horn OK Please” mean?</h2>
+  <p>“Horn OK Please” is a phrase painted on the back of Indian trucks, buses and taxis. It asks the driver behind to sound their horn before overtaking.</p>
+  <h2>Where does the “OK” come from?</h2>
+  <p>Nobody knows for certain. One popular story says it stood for “On Kerosene”, a warning from the days when some trucks ran on kerosene. <a href="https://www.atlasobscura.com/articles/the-origins-of-horn-ok-please-indias-most-ubiquitous-phrase" target="_blank" rel="noopener">Atlas Obscura looks at the theories<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  <h2>Is “Horn OK Please” banned?</h2>
+  <p>Maharashtra banned it on the back of commercial vehicles on 30 April 2015, saying it encouraged needless honking. <a href="https://en.wikipedia.org/wiki/Horn_OK_Please" target="_blank" rel="noopener">Read more on Wikipedia<span class="sr-only"> (opens in a new tab)</span></a>. The truck on this page is only a picture, so honk all you like.</p>
+  <h2>What do the lines on Indian trucks say?</h2>
+  <dl>
+    <div><dt lang="hi">बुरी नज़र वाले, तेरा भी भला</dt><dd>You with the evil eye, may good come to you too</dd></div>
+    <div><dt lang="hi">घर कब आओगे?</dt><dd>When will you come home?</dd></div>
+    <div><dt lang="hi">माँ का आशीर्वाद</dt><dd>Mother’s blessing</dd></div>
+    <div><dt lang="hi">धीरे चलोगे तो बार बार मिलोगे</dt><dd>Drive slowly and we’ll meet again and again</dd></div>
+  </dl>
+  <h2>How do I put my name on a truck?</h2>
+  <p>Choose who the truck is for, type a name, then pick a line, paint and horn. Share the picture on WhatsApp. It’s free, with no sign-up and no app to install.</p>
+</section>
+<footer class="foot"><span>Painted by Aewaz Technologies, Mumbai.</span><a href="/play">All our games</a><a href="/">We make websites too</a><a href="/privacy-policy">Privacy Policy</a></footer>
+<script>
+/* include: play/sounds.js */
+const $ = (id) => document.getElementById(id);
+const PAINTS = {
+  Laal: { body: "#b3151c", deep: "#7d0c14", panel: "#0f5a3c", alt: "#1d4aa8", sky: ["#ffd98a", "#f08a4b"] },
+  Neela: { body: "#1a4bb0", deep: "#102f78", panel: "#b3151c", alt: "#0f6b45", sky: ["#ffe2b0", "#ef9a86"] },
+  Hara: { body: "#0f6b45", deep: "#07452b", panel: "#a11236", alt: "#1a4bb0", sky: ["#fbe3a0", "#e9a24c"] },
+  Raani: { body: "#b01e74", deep: "#74104b", panel: "#143f8f", alt: "#0f6b45", sky: ["#ffd9a0", "#ee8265"] },
+};
+// Who the truck is for: chip, name label, sample name, WhatsApp message, paint number, painting, then lines to cycle through
+const WHO = {
+  shop: ["My shop", "Your shop’s name", "Aapki Dukaan", "Meri dukaan ka truck dekho!", 0, "peacock", ["बुरी नज़र वाले, तेरा भी भला", "उधार प्रेम की कैंची है", "आज नकद, कल उधार", "ग्राहक मेरा देवता"]],
+  birthday: ["A birthday", "Birthday person’s name", "Birthday Star", "Happy birthday! Aaj tumhare naam ka truck nikla hai.", 1, "flower", ["जन्मदिन मुबारक हो", "पार्टी कब दे रहे हो?", "आज केक, कल डाइट"]],
+  shaadi: ["A shaadi", "The couple’s names", "Dulha weds Dulhan", "Shaadi mubarak! Baraat ka truck taiyaar hai.", 0, "flower", ["बारात आ रही है", "जोड़ी सलामत रहे", "शुभ विवाह"]],
+  friend: ["A friend", "Your friend’s name", "Mera Yaar", "Yaar, tera truck ban gaya!", 2, "chai", ["घर कब आओगे?", "धीरे चलोगे तो बार बार मिलोगे", "हँस मत पगली, प्यार हो जाएगा", "देखो मगर प्यार से"]],
+  gaadi: ["A new gaadi", "The owner’s name", "Nayi Gaadi", "Nayi gaadi mubarak! Horn bajao.", 1, "peacock", ["माँ का आशीर्वाद", "देखो मगर प्यार से", "जगह मिलने पर पास दिया जाएगा", "Use dipper at night"]],
+};
+let who = "shop";
+const GOLD = "#ffc629", CREAM = "#fff0c2", INK = "#1d0f0c";
+$("paints").innerHTML = Object.entries(PAINTS).map(([k, p], i) => `<label><input type="radio" name="paint" value="${k}"${i ? "" : " checked"} /><span style="--c:${p.body};--a:${p.alt}">${k}</span></label>`).join("");
+
+const cv = $("truck"), view = cv.getContext("2d"), form = $("form"), W = 1080, H = 1350;
+const sheet = (h = H) => Object.assign(document.createElement("canvas"), { width: W, height: h });
+const base = sheet(), x = base.getContext("2d", { willReadFrequently: true });
+let glow = 0;
+// Light falls from the top left on everything
+const outline = (line) => { if (line) { x.lineWidth = line * 0.6; x.strokeStyle = "rgba(38,17,12,.85)"; x.stroke(); } };
+const box = (l, t, w, h, r, fill, line = 6) => {
+  x.beginPath(); x.roundRect(l, t, w, h, r); x.fillStyle = fill;
+  if (w > 100) { x.save(); x.shadowColor = "rgba(20,8,5,.55)"; x.shadowBlur = 16; x.shadowOffsetX = 5; x.shadowOffsetY = 8; x.fill(); x.restore(); } else x.fill();
+  const g = x.createLinearGradient(l, t, l + w * 0.25, t + h); g.addColorStop(0, "rgba(255,240,205,.24)"); g.addColorStop(0.45, "rgba(255,240,205,0)"); g.addColorStop(1, "rgba(25,8,10,.34)");
+  x.fillStyle = g; x.fill(); outline(line);
+};
+const oval = (cx, cy, rx, ry, a, fill, line = 0) => {
+  x.beginPath(); x.ellipse(cx, cy, rx, ry, a, 0, 7); x.fillStyle = fill; x.fill();
+  if (rx > 5 && fill[0] === "#") { const g = x.createRadialGradient(cx - rx * 0.35, cy - ry * 0.4, 0, cx, cy, Math.max(rx, ry) * 1.1); g.addColorStop(0, "rgba(255,250,220,.42)"); g.addColorStop(0.5, "rgba(255,250,220,0)"); g.addColorStop(1, "rgba(30,8,10,.42)"); x.fillStyle = g; x.fill(); }
+  outline(line);
+};
+const disc = (cx, cy, r, fill, line = 0) => oval(cx, cy, r, r, 0, fill, line);
+const at = (cx, cy, s, fn) => { x.save(); x.translate(cx, cy); x.scale(s, Math.abs(s)); fn(); x.restore(); };
+
+// Signwriter lettering: drop shade, outline, two-tone fill. Shrinks and wraps to fit the box.
+function letter(str, cx, cy, w, h, o = {}) {
+  str = str.trim(); if (!str) return;
+  const size = (rows) => {
+    x.font = `100px "Yatra One"`;
+    return Math.min(o.max || 200, 100 * w / Math.max(...rows.map((r) => x.measureText(r).width)), h / rows.length / 1.08);
+  };
+  const words = str.split(/\s+/);
+  let rows = [str], best = size(rows);
+  for (let i = 1; i < words.length; i++) {
+    const two = [words.slice(0, i).join(" "), words.slice(i).join(" ")], s = size(two);
+    if (s > best * 1.05) { rows = two; best = s; }
+  }
+  x.font = `${best}px "Yatra One"`; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.lineJoin = "round";
+  const lh = best * 1.08, d = o.flat ? 0 : Math.max(2, Math.round(best / 13));
+  rows.forEach((r, i) => {
+    const y = cy + (i - (rows.length - 1) / 2) * lh + best * 0.31;
+    x.fillStyle = o.shade || INK;
+    for (let k = d; k > 0; k--) x.fillText(r, cx + k, y + k);
+    if (!o.flat) { x.lineWidth = best / 11; x.strokeStyle = INK; x.strokeText(r, cx, y); }
+    if (o.two) { const g = x.createLinearGradient(0, y - best * 0.72, 0, y); g.addColorStop(0.3, o.fill); g.addColorStop(0.72, o.two); x.fillStyle = g; }
+    else x.fillStyle = o.fill;
+    x.fillText(r, cx, y);
+  });
+}
+
+function flower(cx, cy, s) {
+  at(cx, cy, s, () => {
+    for (const a of [0.5, 2.6]) oval(Math.cos(a) * 58, Math.sin(a) * 46, 34, 14, a, "#2f9e4f", 4);
+    [[50, 14, "#e85d10"], [36, 11, "#ff8a12"], [22, 8, "#ffb21c"]].forEach(([r, n, col]) => {
+      for (let i = 0; i < n; i++) { const a = i / n * 6.283; disc(Math.cos(a) * r, Math.sin(a) * r, r * 0.3, col, 3); }
+      disc(0, 0, r, col);
+    });
+    disc(0, 0, 11, "#c9420b", 3);
+  });
+}
+function peacock(cx, cy, s) {
+  at(cx, cy, s, () => {
+    for (let i = 0; i < 9; i++) {
+      x.save(); x.translate(0, 34); x.rotate((i - 4) * 0.36);
+      oval(0, -62, 15, 46, 0, "#17864f", 4); oval(0, -84, 11, 14, 0, GOLD); oval(0, -84, 7, 9, 0, "#1a4bb0"); disc(0, -83, 3.5, INK);
+      x.restore();
+    }
+    oval(0, 34, 22, 32, 0, "#1768c4", 4);
+    x.beginPath(); x.moveTo(-11, 14); x.quadraticCurveTo(-13, -14, 0, -22); x.quadraticCurveTo(13, -14, 11, 14); x.fillStyle = "#1768c4"; x.fill();
+    disc(0, -22, 13, "#1768c4", 4);
+    x.beginPath(); x.moveTo(8, -26); x.lineTo(25, -19); x.lineTo(9, -15); x.closePath(); x.fillStyle = GOLD; x.fill(); x.stroke();
+    disc(3, -25, 4, "#fff"); disc(4, -25, 2, INK);
+    for (const a of [-0.4, 0, 0.4]) { x.beginPath(); x.moveTo(0, -34); x.lineTo(Math.sin(a) * 20, -34 - Math.cos(a) * 16); x.stroke(); disc(Math.sin(a) * 20, -51, 4, GOLD); }
+  });
+}
+function chai(cx, cy, s) {
+  at(cx, cy, s, () => {
+    const glass = (t, col) => { const k = (t + 34) / 96; x.beginPath(); x.moveTo(-38 + k * 9, t); x.lineTo(38 - k * 9, t); x.lineTo(28, 62); x.lineTo(-28, 62); x.closePath(); x.fillStyle = col; x.fill(); };
+    glass(-34, "#e9f3ee"); x.lineWidth = 5; x.strokeStyle = INK; x.stroke();
+    glass(-14, "#c07130"); oval(0, -14, 35, 6, 0, "#e0a063");
+    x.lineWidth = 4; x.strokeStyle = "rgba(255,255,255,.55)";
+    for (const k of [-18, 0, 18]) { x.beginPath(); x.moveTo(k * 1.2, 6); x.lineTo(k, 56); x.stroke(); }
+    x.strokeStyle = CREAM; x.lineWidth = 6; x.lineCap = "round";
+    for (const k of [-16, 4, 24]) { x.beginPath(); x.moveTo(k, -44); x.bezierCurveTo(k - 14, -56, k + 12, -64, k - 2, -80); x.stroke(); }
+    x.lineCap = "butt";
+  });
+}
+const MOTIFS = { flower, peacock, chai };
+
+function art(scene) {
+  x.clearRect(0, 0, W, H);
+  const p = PAINTS[form.paint.value], motif = MOTIFS[form.motif.value];
+  if (scene) {
+  // Highway at dusk, only in the shared picture; on the page the truck stands against the wall
+  const g = x.createLinearGradient(0, 0, 0, 1050); g.addColorStop(0, p.sky[0]); g.addColorStop(1, p.sky[1]);
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  disc(900, 330, 150, "rgba(255,244,200,.55)");
+  x.fillStyle = "#7c5a3a"; x.beginPath(); x.moveTo(0, 850); x.quadraticCurveTo(200, 720, 460, 840); x.quadraticCurveTo(800, 700, 1080, 830); x.lineTo(1080, 1080); x.lineTo(0, 1080); x.fill();
+  x.fillStyle = "#4b6b35"; x.fillRect(0, 960, 1080, 130);
+  x.fillStyle = "#6e645c"; x.beginPath(); x.moveTo(60, 1010); x.lineTo(1020, 1010); x.lineTo(1300, 1350); x.lineTo(-220, 1350); x.fill();
+  x.fillStyle = CREAM; for (const k of [0, 1]) { x.beginPath(); x.moveTo(531 - k * 6, 1185 + k * 48); x.lineTo(549 + k * 6, 1185 + k * 48); x.lineTo(552 + k * 6, 1212 + k * 48); x.lineTo(528 - k * 6, 1212 + k * 48); x.fill(); }
+  }
+  { const g = x.createRadialGradient(540, 0, 60, 540, 0, 500); g.addColorStop(0, "rgba(10,5,4,.75)"); g.addColorStop(1, "rgba(10,5,4,0)"); x.save(); x.translate(0, 1146); x.scale(1, 0.085); x.fillStyle = g; x.fillRect(0, -520, W, 1040); x.restore(); }
+
+  // Wheels and mudflaps
+  for (const l of [150, 740]) { box(l + 8, 1010, 174, 148, 26, "#1d1a19"); x.fillStyle = "rgba(0,0,0,.55)"; for (let i = 0; i < 9; i++) x.fillRect(l + 20 + i * 18, 1118, 6, 36); box(l, 1000, 190, 118, 6, "#26201f"); }
+  letter("फिर", 245, 1078, 150, 62, { fill: GOLD, flat: 1 }); letter("मिलेंगे", 835, 1078, 150, 62, { fill: GOLD, flat: 1 });
+
+  // Body
+  box(118, 250, 844, 670, 8, p.body, 8);
+  for (let y = 326; y < 900; y += 72) {
+    x.fillStyle = "rgba(20,5,5,.5)"; x.fillRect(122, y, 836, 4); x.fillStyle = "rgba(255,235,200,.2)"; x.fillRect(122, y + 4, 836, 3);
+    for (const l of [172, 908]) disc(l, y + 36, 6, "#8d8078", 3);
+  }
+  // Leaf vine painted down each side
+  for (const [l, d] of [[142, 1], [938, -1]]) {
+    x.beginPath(); x.moveTo(l, 284); for (let y = 284; y < 850; y += 40) x.quadraticCurveTo(l + (y / 40 % 2 < 1 ? 14 : -14), y + 20, l, y + 40); x.lineWidth = 4; x.strokeStyle = GOLD; x.stroke();
+    for (let k = 0; k < 14; k++) { const y = 304 + k * 40, side = (k % 2 ? 1 : -1) * d; oval(l + side * 10, y - 8, 13, 6, side * -0.7, "#7fc65a"); disc(l - side * 7, y + 6, 6.5, [CREAM, GOLD, "#ff7d9c"][k % 3]); }
+  }
+
+  // Crown board and its fringe
+  x.beginPath(); x.moveTo(96, 258); x.lineTo(96, 160); x.bezierCurveTo(260, 165, 330, 52, 540, 40); x.bezierCurveTo(750, 52, 820, 165, 984, 160); x.lineTo(984, 258); x.closePath();
+  x.fillStyle = p.alt; x.fill(); x.lineWidth = 8; x.strokeStyle = INK; x.stroke();
+  x.save(); x.clip(); x.lineWidth = 26; x.strokeStyle = GOLD; x.stroke(); x.restore(); x.lineWidth = 6; x.strokeStyle = INK; x.stroke();
+  letter("GOODS CARRIER", 540, 196, 520, 84, { fill: CREAM, two: GOLD });
+  flower(540, 106, 0.72); flower(196, 208, 0.52); flower(884, 208, 0.52);
+  for (let i = 0; i < 22; i++) { x.beginPath(); x.arc(118 + i * 40.2, 260, 20, 0, Math.PI); x.fillStyle = [GOLD, "#d3222a", CREAM][i % 3]; x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke(); }
+
+  // Name board
+  box(180, 306, 720, 222, 20, p.panel, 7); x.beginPath(); x.roundRect(194, 320, 692, 194, 12); x.lineWidth = 6; x.strokeStyle = GOLD; x.stroke();
+  for (const [cx, cy, sx, sy] of [[204, 330, 1, 1], [876, 330, -1, 1], [204, 504, 1, -1], [876, 504, -1, -1]]) { x.save(); x.translate(cx, cy); x.scale(sx, sy); x.beginPath(); x.moveTo(2, 40); x.bezierCurveTo(4, 8, 30, 0, 32, 16); x.bezierCurveTo(32, 26, 18, 25, 20, 16); x.moveTo(34, 6); x.quadraticCurveTo(54, 14, 74, 4); x.lineWidth = 5; x.lineCap = "round"; x.strokeStyle = GOLD; x.stroke(); x.restore(); }
+  letter($("name").value || " ", 538, 416, 636, 172, { max: 150, fill: CREAM, two: GOLD });
+
+  // HORN OK PLEASE
+  letter("HORN", 306, 626, 236, 130, { fill: GOLD, two: "#ff9416" }); letter("PLEASE", 778, 626, 246, 130, { fill: GOLD, two: "#ff9416" });
+  for (let i = 0; i < 16; i++) { const a = i * 0.3927; x.beginPath(); x.moveTo(540 + Math.cos(a - 0.17) * 66, 626 + Math.sin(a - 0.17) * 66); x.lineTo(540 + Math.cos(a) * 94, 626 + Math.sin(a) * 94); x.lineTo(540 + Math.cos(a + 0.17) * 66, 626 + Math.sin(a + 0.17) * 66); x.fillStyle = GOLD; x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke(); }
+  disc(540, 626, 70, "#d3222a", 6); disc(540, 626, 56, CREAM, 4); letter("OK", 538, 628, 86, 76, { fill: "#d3222a" });
+
+  // Paintings either side of the line
+  for (const [l, dir] of [[172, 1], [746, -1]]) { box(l, 730, 162, 162, 14, p.alt, 6); x.beginPath(); x.roundRect(l + 9, 739, 144, 144, 9); x.lineWidth = 4; x.strokeStyle = GOLD; x.stroke(); motif(l + 81, form.motif.value === "peacock" ? 824 : 814, dir * (form.motif.value === "peacock" ? 0.62 : 0.72)); }
+  box(348, 738, 384, 146, 12, p.deep, 5); letter($("line").value, 540, 812, 356, 126, { max: 62, fill: CREAM, flat: 1 });
+
+  // Bumper, lights, plate
+  box(170, 918, 740, 40, 0, "#231c1a", 4);
+  x.save(); x.beginPath(); x.roundRect(84, 946, 912, 80, 10); x.clip(); x.fillStyle = GOLD; x.fillRect(84, 946, 912, 80); x.fillStyle = INK;
+  for (let i = -1; i < 16; i++) { x.beginPath(); x.moveTo(84 + i * 64, 1026); x.lineTo(116 + i * 64, 1026); x.lineTo(166 + i * 64, 946); x.lineTo(134 + i * 64, 946); x.fill(); }
+  x.restore(); x.beginPath(); x.roundRect(84, 946, 912, 80, 10); x.lineWidth = 7; x.strokeStyle = INK; x.stroke();
+  for (const l of [150, 930]) { if (glow) disc(l, 986, 78, "rgba(255,60,30,.45)"); disc(l, 986, 30, glow ? "#ff5a3c" : "#c3141b", 6); disc(l - 9, 977, 7, "rgba(255,255,255,.7)"); }
+  box(372, 950, 336, 72, 8, "#ffd531", 6); letter($("plate").value.toUpperCase(), 540, 988, 306, 54, { fill: INK, flat: 1 });
+
+  // Tassels, nimbu mirchi
+  for (const l of [104, 976]) { x.lineWidth = 6; x.strokeStyle = INK; x.beginPath(); x.moveTo(l, 262); x.lineTo(l, 330); x.stroke(); disc(l, 336, 13, "#d3222a", 4); x.fillStyle = INK; x.beginPath(); x.moveTo(l - 10, 348); x.lineTo(l + 10, 348); x.lineTo(l + 20, 450); x.lineTo(l - 20, 450); x.fill(); x.fillStyle = GOLD; x.fillRect(l - 13, 366, 26, 8); }
+  x.lineWidth = 4; x.strokeStyle = INK; x.beginPath(); x.moveTo(540, 1024); x.lineTo(540, 1130); x.stroke();
+  for (let i = 0; i < 4; i++) oval(540 + (i % 2 ? 13 : -13), 1050 + i * 13, 27, 6, i % 2 ? 0.35 : -0.35, "#2f9e4f", 3);
+  oval(540, 1118, 21, 18, 0, "#ffe03a", 4);
+
+  // Not in Yatra One: its z reads as a 3
+}
+
+// Everything that makes it look hand-painted is made once, from a fixed seed, so the paint doesn't crawl while you type
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let wobble, coat, mixed = false;
+const breathe = () => new Promise((go) => setTimeout(go)); // mixed in small steps so the page never freezes
+async function mixPaint() {
+  // Unsteady hand: soft noise says how far each pixel's paint has strayed (up to 3px)
+  const n = document.createElement("canvas"); n.width = 32; n.height = 40;
+  const nx = n.getContext("2d"), id = nx.createImageData(32, 40);
+  for (let i = 0; i < id.data.length; i += 4) { id.data[i] = rnd() * 255; id.data[i + 1] = rnd() * 255; id.data[i + 3] = 255; }
+  nx.putImageData(id, 0, 0);
+  const big = sheet(), bx = big.getContext("2d", { willReadFrequently: true }); bx.imageSmoothingQuality = "high"; bx.drawImage(n, 0, 0, W, H);
+  const d = bx.getImageData(0, 0, W, H).data; wobble = new Int32Array(W * H);
+  for (let y = 0, i = 0; y < H; y++) { if (y % 150 === 0) await breathe(); for (let q = 0; q < W; q++, i++) {
+    const sx = Math.min(W - 1, Math.max(0, q + Math.round((d[i * 4] - 128) / 38))), sy = Math.min(H - 1, Math.max(0, y + Math.round((d[i * 4 + 1] - 128) / 38)));
+    wobble[i] = sy * W + sx;
+  } }
+  // Brush marks, chips, scratches and road dust
+  coat = sheet(); const k = coat.getContext("2d"); k.lineCap = "round";
+  for (let i = 0; i < 520; i++) {
+    if (i % 90 === 0) await breathe();
+    const l = rnd() * W - 80, t = rnd() * H, len = 90 + rnd() * 300, tilt = (rnd() - 0.5) * 22, light = rnd() > 0.5;
+    for (let b = 0; b < 6; b++) { k.beginPath(); k.moveTo(l + rnd() * 24, t + b * 3); k.quadraticCurveTo(l + len / 2, t + b * 3 + tilt, l + len - rnd() * 60, t + b * 3 + tilt * 0.4); k.lineWidth = 0.8 + rnd() * 2.2; k.strokeStyle = light ? `rgba(255,238,205,${0.05 + rnd() * 0.12})` : `rgba(30,8,8,${0.05 + rnd() * 0.13})`; k.stroke(); }
+  }
+  for (let i = 0; i < 90; i++) {
+    const side = rnd(), l = side < 0.35 ? 116 + rnd() * 40 : side < 0.7 ? 924 + rnd() * 40 : 120 + rnd() * 840, t = side < 0.7 ? 260 + rnd() * 660 : 860 + rnd() * 170, z = 2 + rnd() * 6;
+    k.beginPath(); for (let v = 0; v < 7; v++) k.lineTo(l + Math.cos(v * 0.9) * z * (0.5 + rnd()), t + Math.sin(v * 0.9) * z * (0.5 + rnd())); k.closePath(); k.fillStyle = rnd() > 0.4 ? "rgba(84,52,38,.75)" : "rgba(205,190,170,.6)"; k.fill();
+  }
+  for (let i = 0; i < 26; i++) { const l = 120 + rnd() * 800, t = 280 + rnd() * 720; k.beginPath(); k.moveTo(l, t); k.lineTo(l + 20 + rnd() * 70, t + (rnd() - 0.5) * 26); k.lineWidth = 1; k.strokeStyle = "rgba(255,240,215,.4)"; k.stroke(); }
+  const g = k.createLinearGradient(0, 760, 0, 1150); g.addColorStop(0, "rgba(156,118,78,0)"); g.addColorStop(1, "rgba(156,118,78,.15)"); k.fillStyle = g; k.fillRect(0, 760, W, 590);
+  mixed = true;
+}
+const paintReady = mixPaint();
+function paint(ctx, scene) {
+  art(scene);
+  const h = ctx.canvas.height, from = new Uint32Array(x.getImageData(0, 0, W, H).data.buffer), to = ctx.createImageData(W, h), px = new Uint32Array(to.data.buffer);
+  for (let i = 0; i < px.length; i++) px[i] = from[wobble[i]];
+  ctx.putImageData(to, 0, 0);
+  ctx.globalCompositeOperation = "source-atop"; ctx.drawImage(coat, 0, 0); ctx.globalCompositeOperation = "source-over";
+}
+let due;
+function draw() { if (mixed && !due) due = requestAnimationFrame(() => { due = 0; paint(view, false); cv.setAttribute("aria-label", `The painted back of a truck. It says ${$("name").value}, Horn OK Please, ${$("line").value}. Number plate ${$("plate").value}.`); }); }
+const picture = () => paintReady.then(() => new Promise((done) => { const s = sheet(); const k = s.getContext("2d"); paint(k, true);
+  // Written on top, unpainted and not in Yatra One (its z reads as a 3), so the address is easy to copy
+  k.font = `600 38px "Funnel Sans", sans-serif`; k.textAlign = "center"; k.fillStyle = CREAM; k.fillText("aewaz.com/horn-ok-please", 540, 1322);
+  s.toBlob(done, "image/png"); }));
+
+let c, out;
+function audio() { if (!c) { c = new (window.AudioContext || window.webkitAudioContext)(); out = master(c); } return c.resume(); }
+const HORNS = {
+  pom: (t) => [[0, 0.24], [0.3, 0.62]].forEach(([d, len]) => [311, 370, 466].forEach((f) => tone(c, out, t + d, f, len, 0.26, { type: "sawtooth", lp: 2400, a: 0.02, hold: 1 }))),
+  tune: (t) => [523, 659, 784, 659, 880, 784, 659, 784, 523].forEach((f, i) => [1, 1.5].forEach((m) => tone(c, out, t + i * 0.115, f * m, i === 8 ? 0.7 : 0.13, 0.26, { type: "sawtooth", lp: 3000, a: 0.012, hold: 1 }))),
+  bhopu: (t) => [0, 0.42].forEach((d) => { tone(c, out, t + d, 250, 0.36, 0.35, { type: "square", to: 185, lp: 900, q: 5, a: 0.03, hold: 1 }); hiss(c, out, t + d + 0.28, "bandpass", 700, 0.12, 0.1); }),
+};
+async function honk() {
+  await audio(); // the clock only runs once audio has started; scheduling earlier can clip the first press
+  HORNS[form.hornType.value](c.currentTime + 0.03);
+  cv.classList.remove("shake"); void cv.offsetWidth; cv.classList.add("shake");
+  glow = 1; draw(); clearTimeout(draw.t); draw.t = setTimeout(() => { glow = 0; draw(); }, 900);
+  track("truck_horn");
+}
+$("horn").onclick = honk;
+document.querySelectorAll("[name=hornType]").forEach((r) => r.addEventListener("change", honk)); // hear each horn as you pick it
+
+// Truck radio: our own dhol and tumbi loop, 16 swung steps
+const TUMBI = [587, 0, 587, 698, 0, 587, 523, 0, 587, 0, 440, 523, 0, 440, 392, 440];
+let stop;
+function radio(on) {
+  if (stop) { stop(); stop = null; }
+  if (on) {
+    audio();
+    stop = clock(c, () => 0.145, (t, s) => {
+      s %= 32; const k = s % 16; t += k % 2 ? 0.03 : 0;
+      if ([0, 6, 8, 11].includes(k)) boom(c, out, t, 0.6);
+      if ([2, 4, 7, 10, 12, 14, 15].includes(k)) slap(c, out, t, 0.22);
+      const f = TUMBI[k] * (s > 23 ? 0.891 : 1);
+      if (f) tone(c, out, t, f, 0.22, 0.2, { type: "sawtooth", lp: 3200, q: 3 });
+      if (k === 0) reed(c, out, t, 147, 2.2, 0.035);
+    });
+  }
+  $("radio").setAttribute("aria-pressed", String(!!on)); $("radio").textContent = `Truck radio: ${on ? "on" : "off"}`;
+}
+$("radio").onclick = () => { radio(!stop); if (stop) track("truck_radio"); };
+document.addEventListener("visibilitychange", () => { if (c) document.hidden ? c.suspend() : c.resume(); });
+
+// WhatsApp has no way for a page to attach a picture to a chat. Phones: share menu with the picture in it.
+// Computers: copy the picture, then a WhatsApp button; the visitor pastes.
+const text = () => WHO[who][3] + " Make yours: https://aewaz.com/horn-ok-please";
+const onPhone = phoneShare(new File([""], "t.png", { type: "image/png" }));
+if (onPhone) $("send").textContent = "Share on WhatsApp";
+$("hint").hidden = onPhone;
+async function whatsapp() {
+  const png = picture();
+  if (onPhone) { $("status").textContent = await shareFile(await png, "horn-ok-please.png", text()); return; }
+  let msg = "Picture copied. Open WhatsApp, pick a chat and paste it with Ctrl+V (Cmd+V on Mac).";
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]); }
+  catch (e) { await shareFile(await png, "horn-ok-please.png", text()); msg = "Couldn't copy, so the picture is in your downloads. Open WhatsApp and attach it."; }
+  $("status").textContent = msg; $("wa").href = "https://wa.me/?text=" + encodeURIComponent(text()); $("wa").hidden = false;
+}
+// The copied picture is out of date once the truck changes
+const stale = () => { $("wa").hidden = true; $("status").textContent = ""; };
+
+let li = 0;
+$("next").onclick = () => { const lines = WHO[who][6]; li = (li + 1) % lines.length; $("line").value = lines[li]; draw(); stale(); };
+$("who").innerHTML = Object.entries(WHO).map(([k, w]) => `<label><input type="radio" name="who" value="${k}"${k === who ? " checked" : ""} /><span>${w[0]}</span></label>`).join("");
+$("who").addEventListener("change", (e) => {
+  who = e.target.value; li = 0;
+  const [, label, name, , paintNo, motif, lines] = WHO[who], all = Object.values(WHO);
+  $("name-label").textContent = label;
+  if (!$("name").value.trim() || all.some((w) => w[2] === $("name").value)) $("name").value = name; // never replace what they typed
+  if (!$("line").value.trim() || all.some((w) => w[6].includes($("line").value))) $("line").value = lines[0];
+  form.paint[paintNo].checked = true; form.motif.value = motif;
+  cv.classList.remove("shake"); void cv.offsetWidth; cv.classList.add("shake");
+  draw(); stale(); track("truck_for_" + who);
+});
+form.addEventListener("input", () => { draw(); stale(); });
+$("share").onclick = async () => {
+  glow = 0; draw(); track("truck_share_top");
+  await whatsapp();
+  $("hint").hidden = false; $("hint").textContent = $("status").textContent;
+  if (onPhone) return;
+  const w = open($("wa").href, "_blank"); // still inside the click's few seconds of permission
+  if (w) w.opener = null; else $("wa").focus(); // blocked: take them to the plain WhatsApp link
+};
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); glow = 0; draw();
+  whatsapp(); track("truck_share");
+});
+Promise.all([paintReady, document.fonts.load('40px "Yatra One"', "A"), document.fonts.load('40px "Yatra One"', "फ"), document.fonts.load('600 38px "Funnel Sans"')]).then(draw);
+</script>

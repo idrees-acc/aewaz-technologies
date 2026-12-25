@@ -137,6 +137,32 @@ figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(
 .stack-group li { font-size: var(--text-sm); color: var(--color-ink-2); }
 
 /* lighthouse proof: figures */
+/* Traffic strip under the hero: vehicles pull in once, then wait. No endless motion beside the client work */
+.ride { margin-top: var(--space-3xl); overflow: hidden; }
+.ride-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
+.ride-line { max-width: none; font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.02em; }
+.ride .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.road { display: flex; align-items: flex-end; justify-content: flex-end; gap: clamp(20px, 4vw, 64px); height: 150px; margin-top: var(--space-md); padding: 0 var(--gutter) 14px; background: linear-gradient(transparent 118px, #2c2f3a 118px); }
+.road svg { flex: none; width: 104px; height: 76px; transition: transform 1.6s var(--ease-out); }
+.road .bus { width: 214px; height: 120px; } .road .taxi { width: 142px; height: 62px; } .road .stall { width: 118px; height: 98px; margin-right: auto; margin-bottom: 14px; }
+[data-theme="dark"] .road svg { filter: drop-shadow(0 0 1px #fdf3d6); }
+.js .ride:not(.in) .road svg:not(.stall) { transform: translateX(-100vw); }
+.road .bus { transition-delay: .15s; } .road svg:nth-child(2) { transition-delay: .35s; }
+
+/* Side projects: one link per card, stretched over the whole card */
+.plays { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--gap-columns); }
+.play-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.play-card .shot { width: 100%; height: clamp(260px, 30vw, 430px); margin-bottom: var(--space-md); }
+.play-card .shot img { object-position: center; transition: transform var(--dur-long) var(--ease-out); }
+.play-card:hover .shot img { transform: scale(1.025); }
+.play-card .link { margin-top: auto; }
+.play-card:hover .link { text-decoration-color: var(--color-accent); }
+.play-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.play-card h3 a:focus-visible { outline: 0; }
+.play-card h3 a:focus-visible::after { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.play-card p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+@media (max-width: 47.5rem) { .plays { grid-template-columns: minmax(0, 1fr); } .ride .btn { padding-inline: var(--space-md); } .road { gap: 16px; } .road svg:nth-child(2) { display: none; } .road .bus { width: 150px; height: 84px; } .road .taxi { width: 100px; height: 44px; } .road .stall { width: 72px; height: 60px; } }
+
 .proof { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--section-gap); padding-block: var(--space-3xl); box-shadow: 0 0 0 100vmax var(--color-paper); clip-path: inset(0 -100vmax); }
 .proof .h-sub { font-size: var(--text-section); max-width: 12ch; }
 .proof-copy { grid-column: 1 / 5; display: grid; gap: var(--space-md); align-content: start; }

@@ -1,0 +1,334 @@
+<style>
+.views { display: flex; width: fit-content; margin: 0 auto 10px; padding: 4px; border: 2px solid currentColor; border-radius: 14px; }
+.views button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: none; color: inherit; font-weight: 700; cursor: pointer; }
+.views button[aria-pressed="true"] { background: #ffcf24; color: #17130a; }
+.views button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.review { display: grid; justify-items: center; gap: 12px; padding: 40px var(--gutter) 24px; text-align: center; color: #fdf3d6; }
+.review h2 { color: inherit; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.3; }
+.review p { max-width: 46ch; }
+</style>
+<!-- Two looks for the same page; the switch turns one stylesheet off and the other on -->
+<style id="look-board" media="not all">
+body { --led: #ffb52e; --black: #0d0b09; --steel: #45413a; --chalk: #f3ead6; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") #26231f; color: var(--chalk); }
+.bar img { filter: brightness(0) invert(1); }
+.play { max-width: 1240px; margin: auto; padding: 0 var(--gutter); }
+/* The board hangs from the station roof on two rods */
+.sign { position: relative; margin-top: 34px; border: 10px solid var(--steel); border-radius: 12px; background: var(--black); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .8), inset 0 0 0 2px #000; }
+.sign::before { content: ""; position: absolute; top: -44px; left: 12%; right: 12%; height: 34px; border-inline: 12px solid var(--steel); z-index: -1; }
+.led { color: var(--led); -webkit-mask: radial-gradient(circle, #000 56%, rgba(0, 0, 0, .3) 64%) 0 0 / 4px 4px; mask: radial-gradient(circle, #000 56%, rgba(0, 0, 0, .3) 64%) 0 0 / 4px 4px; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px; padding: 12px 28px 10px; }
+h1 { max-width: none; font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1.3; }
+.time { font: 400 clamp(1.8rem, 3.6vw, 3rem)/1.4 "Yatra One", var(--font-body); font-variant-numeric: tabular-nums; }
+.say { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding: 10px 28px; border-block: 2px solid #2c2721; font-weight: 600; }
+.say p { max-width: none; } #status { color: #ff8a66; }
+.pads { padding: 0 18px 8px; }
+.pads button { display: grid; grid-template-columns: 2.2ch minmax(0, 13rem) minmax(0, 11rem) minmax(0, 1fr); align-items: center; gap: 20px; width: 100%; min-height: 50px; padding: 2px 10px; border: 0; border-bottom: 1px solid #2c2721; background: none; color: #b27a30; text-align: left; cursor: pointer; touch-action: manipulation; transition: background-color .2s; }
+.pads button:last-child { border-bottom: 0; }
+.pads em { font-style: normal; font-variant-numeric: tabular-nums; color: #b9ad97; }
+.pads b { font: 400 1.6rem/1.35 "Yatra One", var(--font-body); }
+.pads span { color: #b9ad97; }
+.pads button:hover { background: #1b1712; }
+.pads button:active { background: #282118; }
+.pads [aria-pressed="true"] { color: var(--led); }
+.pads [aria-pressed="true"] :is(em, span) { color: var(--chalk); }
+.leds { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 6px; }
+.leds i { justify-self: center; width: 100%; max-width: 18px; aspect-ratio: 1; border-radius: 50%; background: #211c16; }
+.leds .hit { background: #68430f; }
+[aria-pressed="true"] .leds .hit { background: var(--led); }
+[aria-pressed="true"] .leds .now { background: #5a4a35; }
+[aria-pressed="true"] .leds .hit.now { background: #fff3cf; box-shadow: 0 0 14px 3px var(--led); }
+.keys { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 18px 14px; border-radius: 0 0 4px 4px; background: var(--steel); }
+.keys button { min-height: 48px; padding: 0 18px; border: 2px solid var(--black); border-radius: 12px; background: #e9e1cf; color: #17130a; font-weight: 700; cursor: pointer; transition: background-color .2s; }
+.keys button:hover { background: #fff; }
+.keys button:active { transform: translateY(2px); }
+.keys button[aria-pressed="true"] { background: var(--led); }
+.keys .main { background: #1d1914; color: var(--led); border-color: var(--led); } .keys .main:hover { background: #342a1a; }
+.keys #quiet.live { background: #c8261c; color: #fff; }
+.keys .wa { min-height: 48px; border-width: 2px; border-radius: 12px; }
+.play :is(button, .wa):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.pads button:focus-visible { outline-offset: -3px; }
+/* A local stands at the platform while the beat plays */
+.platform { overflow: hidden; margin-top: 44px; border-bottom: 10px solid #ffcf24; background: linear-gradient(transparent 84%, #15120f 84%); }
+.platform svg { display: block; width: 1100px; height: 92px; margin: auto; transform: translateX(-150vw); transition: transform 2.2s cubic-bezier(.2, .7, .2, 1); }
+.platform.in svg { transform: none; }
+.platform:not(.in).left svg { transform: translateX(150vw); transition-timing-function: cubic-bezier(.6, 0, .9, .5); }
+@media (max-width: 47rem) {
+  .sign { border-width: 6px; } .top { flex-wrap: nowrap; gap: 12px; padding: 8px 14px 4px; } h1 { font-size: 2.1rem; } .time { font-size: 1.5rem; } .say { padding: 8px 14px; } .say .name { display: none; }
+  .pads { padding: 0 4px 4px; }
+  .pads button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; min-height: 62px; padding: 6px 10px 9px; }
+  .pads em { display: none; } .pads b { font-size: 1.3rem; } .leds { grid-column: 1 / -1; width: 100%; gap: 4px; }
+  .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+  .keys button, .keys .wa { min-height: 46px; padding: 0 4px; justify-content: center; text-align: center; font-size: .875rem; line-height: 1.15; }
+}
+.scene, .pads svg { display: none; }
+</style>
+<style id="look-city">
+body { background: #10203f; color: #fdf3d6; }
+.play { max-width: 1180px; margin: auto; padding: 0 var(--gutter) 24px; }
+.sign { display: flex; flex-direction: column; }
+.top { order: 1; position: relative; width: fit-content; max-width: 100%; margin: 0 auto -34px; z-index: 1; padding: 12px 36px 14px; background: #ffcf24; color: #17130a; border: 5px solid #17130a; border-radius: 8px; text-align: center; }
+.scene { order: 2; } .keys { order: 3; } .say { order: 4; } .pads { order: 5; }
+.time, .leds, .pads em, .platform { display: none; }
+.say { text-align: center; font-weight: 600; } .say p { max-width: none; }
+h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
+.scene { display: block; width: 100%; height: clamp(230px, 38vw, 430px); border-radius: 16px; background: #1b3260; }
+.scene .s { opacity: 0; transition: opacity .5s; }
+.scene .s.on { opacity: 1; }
+.scene .s.on .mv { animation: var(--an) linear infinite; }
+@keyframes train { from { transform: translateX(-900px); } to { transform: translateX(1250px); } }
+@keyframes bus { from { transform: translateX(-220px); } to { transform: translateX(1260px); } }
+@keyframes taxi { from { transform: translateX(-160px); } to { transform: translateX(1240px); } }
+@keyframes swing { from, to { transform: rotate(-9deg); animation-timing-function: ease-in-out; } 50% { transform: rotate(9deg); animation-timing-function: ease-in-out; } }
+@keyframes rickshaw { from { transform: translateX(1250px); } to { transform: translateX(-200px); } }
+@keyframes rain { to { transform: translate(-20px, 80px); } }
+@keyframes sea { from, 50% { animation-timing-function: ease-in-out; } 50% { transform: translateX(-40px); } }
+@keyframes fly { from { transform: translate(-80px, 40px); } 50% { transform: translate(560px, -20px); } to { transform: translate(1260px, 30px); } }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0; }
+.keys button { min-height: 48px; padding: 0 18px; border: 2px solid #fdf3d6; border-radius: 8px; background: transparent; color: #fdf3d6; font-weight: 600; cursor: pointer; }
+.keys button:hover { background: #21396a; }
+.keys button[aria-pressed="true"], .keys .main { background: #fdf3d6; color: #10203f; }
+.keys #quiet.live { background: #d3222a; border-color: #d3222a; color: #fff; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pads button { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 0 12px; width: 100%; min-height: 96px; padding: 10px 14px; text-align: left; border: 3px solid #4c649a; border-radius: 10px; background: #182b52; color: #fdf3d6; cursor: pointer; touch-action: manipulation; }
+.pads button:hover { border-color: #ffcf24; }
+.pads button[aria-pressed="true"] { background: #ffcf24; border-color: #ffcf24; color: #17130a; }
+.pads svg { width: 64px; height: 64px; grid-row: 1 / 3; }
+.pads b { align-self: end; font: 400 1.375rem/1.2 "Yatra One"; }
+.pads span { align-self: start; font-size: .9375rem; line-height: 1.25; }
+.play button:focus-visible, .play .wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#status { min-height: 1.6em; margin: 0 auto 8px; text-align: center; font-weight: 600; }
+@media (max-width: 60rem) { .pads button { grid-template-columns: 44px minmax(0, 1fr); gap: 0 8px; padding: 8px; } .pads svg { width: 44px; height: 44px; } .pads b { font-size: 1.1875rem; } }
+@media (max-width: 47rem) {
+  .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pads button { min-height: 72px; } .pads span { font-size: .8125rem; }
+  .top { padding: 8px 20px; } .scene { height: 210px; }
+}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a href="/"><img src="/src/images/logo/aewaz.svg" alt="" width="32" height="32" />Aewaz</a><a href="/horn-ok-please">Horn OK Please</a></header>
+<!-- include: sections/vehicles.html -->
+<main id="main" class="play">
+  <div class="views" role="group" aria-label="View">
+    <button id="v-city" type="button" aria-pressed="true">City</button>
+    <button id="v-board" type="button" aria-pressed="false">Station board</button>
+  </div>
+  <div class="sign">
+    <div class="top"><h1 class="led" lang="hi">मुंबई की आवाज़</h1><p class="time led"><span class="sr-only">Time </span><time id="time">--:--</time></p></div>
+    <svg class="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="win" width="26" height="34" patternUnits="userSpaceOnUse"><rect x="7" y="9" width="11" height="14" fill="#ffd66b" /></pattern>
+      <pattern id="drop" width="40" height="80" patternUnits="userSpaceOnUse"><path d="M14 6l-6 24M34 44l-6 24" stroke="#b9d3ff" stroke-width="2.5" /></pattern>
+    </defs>
+    <circle cx="960" cy="120" r="44" fill="#fdf3d6" />
+    <g fill="none" stroke="#5a78b8" stroke-width="3"><path d="M414 226l18-196 18 196M424 120h16" stroke-width="7" /><path d="M432 40L250 214M432 60L290 214M432 82L330 214M432 104L368 214M432 40l182 174M432 60l142 154M432 82l102 132M432 104l64 110" stroke-width="2" /></g>
+    <g fill="#142648"><path d="M0 170h90v-40h70v70h60v-90h84v120h70v-60h90v90h60V150h80v80h70v-50h96v60h70v-90h76v70h90v-40h80v60h84v-80h100v230H0z" /></g>
+    <g id="lights" opacity=".1" fill="url(#win)"><path d="M104 136h52v102h-52zM234 136h52v102h-52zM390 204h52v68h-52zM546 170h52v102h-52zM702 204h52v68h-52zM858 170h52v102h-52zM1014 204h52v68h-52z" /></g>
+    <g fill="#3a5490"><path d="M668 292V152h12v-18h14v18h24v-22h8v-14q0-22 34-24 34 2 34 24v14h8v22h24v-18h14v18h12v140h-50v-62q0-42-42-46-42 4-42 46v62zM686 126q1-10 1-14 0 4 1 14zM682 134q0-10 5-12 5 2 5 12zM828 134q0-10 5-12 5 2 5 12z" /><path d="M680 178h34M806 178h34M680 190h34M806 190h34" stroke="#142648" stroke-width="3" /><path d="M686 292v-52q0-12 11-14 11 2 11 14v52zM812 292v-52q0-12 11-14 11 2 11 14v52z" fill="#142648" /></g>
+    <g class="s" data-s="handi" style="--an:swing 1.6s"><path d="M262 112Q340 150 420 168" fill="none" stroke="#fdf3d6" stroke-width="2.5" /><g class="mv" style="transform-origin:342px 146px"><path d="M330 172l12-26 12 26" fill="none" stroke="#fdf3d6" stroke-width="2.5" /><path d="M328 170h28v6q14 6 14 18 0 18-28 18t-28-18q0-12 14-18z" fill="#c4622d" /><path d="M317 190q25 10 50 0" fill="none" stroke="#fdf3d6" stroke-width="4" /></g></g>
+    <g class="s" data-s="crow" style="--an:fly 9s"><path class="mv" d="M0 80q18-20 34-2q16-18 34 2q-20-8-34 8q-14-16-34-8z" fill="#050a16" /></g>
+    <path d="M0 292h1200v14H0z" fill="#0b1730" /><path d="M60 306h22v60H60zM300 306h22v60h-22zM540 306h22v60h-22zM780 306h22v60h-22zM1020 306h22v60h-22z" fill="#0b1730" />
+    <g class="s" data-s="train" style="--an:train 6s"><g class="mv">
+      <g id="coach"><rect y="226" width="270" height="62" rx="5" fill="#e9e4d4" /><rect y="262" width="270" height="14" fill="#7d2b7d" /><path d="M14 236h34v20H14zM96 236h34v20H96zM178 236h34v20h-34z" fill="#24406f" /><path d="M58 234h28v50H58zM140 234h28v50h-28zM222 234h28v50h-28z" fill="#33291f" /></g>
+      <use href="#coach" x="276" /><use href="#coach" x="552" /><path d="M808 232h10q8 0 8 10v36h-18z" fill="#ffcf24" />
+    </g></g>
+    <path d="M0 366h1200v64H0z" fill="#2c2f3a" /><path d="M0 388h1200" stroke="#fdf3d6" stroke-width="4" stroke-dasharray="44 40" />
+    <g class="s" data-s="vadapav"><use href="#v-vadapav" x="890" y="276" width="116" height="96" /></g>
+    <g class="s" data-s="bus" style="--an:bus 9s"><g class="mv"><use href="#v-bus" y="296" width="196" height="110" /></g></g>
+    <g class="s" data-s="rickshaw" style="--an:rickshaw 7s"><g class="mv"><use href="#v-rickshaw" y="318" width="110" height="80" /></g></g>
+    <g class="s" data-s="taxi" style="--an:taxi 5s"><g class="mv"><use href="#v-taxi" y="364" width="138" height="60" /></g></g>
+    <g class="s" data-s="sea" style="--an:sea 4s"><path class="mv" d="M-60 424V416q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V440H-60z" fill="#2f78b7" /></g>
+    <g class="s" data-s="rain" style="--an:rain .5s"><rect class="mv" x="-20" y="-90" width="1260" height="540" fill="url(#drop)" /></g>
+  </svg>
+    <div class="say"><p><span class="name">Mumbai ki Awaaz. </span>Pick a tune, then add city sounds.</p><p id="status" role="status">Shaant. Nothing playing.</p></div>
+    <div class="pads" id="pads" role="group" aria-label="Mumbai sounds"></div>
+    <div class="keys">
+      <button class="main" id="mix" type="button">Surprise me</button>
+      <button id="quiet" type="button">Stop</button>
+      <button id="slow" type="button" aria-pressed="true">Slow local</button>
+      <button id="fast" type="button" aria-pressed="false">Fast local</button>
+      <button id="save" type="button">Save my beat</button>
+      <a class="wa" id="wa" target="_blank" rel="noopener" hidden>Share on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</main>
+<div class="platform" id="platform" aria-hidden="true"><svg viewBox="0 0 1100 92">
+  <g id="car"><rect y="4" width="362" height="80" rx="7" fill="#e9e4d4" /><path d="M0 52h362v17H0z" fill="#7d2b7d" /><path d="M20 18h44v26H20zM132 18h44v26h-44zM244 18h44v26h-44z" fill="#24406f" /><path d="M80 14h36v66H80zM192 14h36v66h-36zM304 14h36v66h-36z" fill="#33291f" /></g>
+  <use href="#car" x="369" /><use href="#car" x="738" /><path d="M1086 12h6q8 0 8 12v54h-14z" fill="#ffcf24" />
+</svg></div>
+<section class="answers" aria-label="About Mumbai ki Awaaz">
+  <h2>What is Mumbai ki Awaaz?</h2>
+  <p>Mumbai ki Awaaz, “the sound of Mumbai”, is a free beat maker that runs in your browser. It has 20 sounds from the city: 5 tunes and 15 street sounds that stay in time with each other.</p>
+  <h2>Which Mumbai sounds can I use?</h2>
+  <dl>
+    <div><dt>Tunes</dt><dd>Koli geet, Lavani, retro filmi, Ganpati banjo party and train bhajan baja</dd></div>
+    <div><dt>On the move</dt><dd>Local train, kaali peeli taxi, BEST bus, auto rickshaw and dabbawala bell</dd></div>
+    <div><dt>Food</dt><dd>Vada pav, cutting chai, pav bhaji tawa and pressure cooker</dd></div>
+    <div><dt>City life</dt><dd>Dhol tasha, dahi handi, gully cricket, crow, monsoon rain and Marine Drive</dd></div>
+  </dl>
+  <h2>How do I make a beat?</h2>
+  <p>Tap one tune, then add city sounds on top. Choose Slow local or Fast local for the speed, or tap Surprise me for a random mix. Save the clip and send it on WhatsApp.</p>
+  <h2>Are these real recordings or songs?</h2>
+  <p>No. We wrote the tunes ourselves in each style, and your browser makes every sound as you play.</p>
+</section>
+<aside class="review" aria-labelledby="review-title">
+  <h2 id="review-title"><span lang="hi">कसे वाटले?</span> How was it?</h2>
+  <p>Rate it, and tell us which Mumbai sound to add next.</p>
+  <a class="wa" id="review" target="_blank" rel="noopener" href="https://wa.me/917977578589?text=Mumbai%20ki%20Awaaz%20review%0ARating%20out%20of%205%3A%20%0AMy%20favourite%20sound%3A%20%0AAdd%20this%20next%3A%20">Review on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+</aside>
+<footer class="foot"><span>Made in Goregaon by Aewaz Technologies.</span><a href="/play">All our games</a><a href="/">We make websites too</a><a href="/privacy-policy">Privacy Policy</a></footer>
+<script>
+/* include: play/sounds.js */
+const $ = (id) => document.getElementById(id);
+const K = 'stroke="#17130a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const has = (s, ...k) => k.includes(s);
+const SCALE = [294, 330, 370, 440, 494, 587];
+// [id, Hindi, English, icon, play(c, out, t, step 0-15, bar, stepLength)]
+// Original four-bar tunes in Mumbai styles, so no film song to license. One character per step: semitones above D in base 36, "." holds.
+const note = (bars, s, b) => { const bar = bars[b % 4], ch = bar[s]; return ch === "." ? null : [294 * 2 ** (parseInt(ch, 36) / 12), 1 + bar.slice(s + 1).match(/^\.*/)[0].length]; };
+const pluck = (c, o, t, f, dur, g) => { tone(c, o, t, f, dur, g, { type: "triangle", a: 0.003 }); tone(c, o, t, f * 2, dur * 0.5, g * 0.35, { type: "sawtooth", lp: 3200, a: 0.002 }); };
+const KOLI = ["7.797.5.4.5.7...", "9.9b9.7.5.7.9...", "7.797.5.4.2.4...", "5.542.4.0...0..."];
+const LAVANI = ["7.7.8.7.5.3.5.7.", "7.7.8.a.8.7.5...", "5.5.7.5.3.2.3.5.", "3.3.5.3.2.0.0..."];
+const FILMI = ["7.....8.7...5...", "8.....7.5...3...", "5.....7.5...2...", "3...2...0......."];
+const BANJO = ["0.4.7.7.9.7.4.7.", "9.9.b.9.7.4.7...", "5.5.9.7.5.4.2.4.", "7.5.4.2.0...0..."];
+const TUNES = ["koli", "lavani", "filmi", "banjo", "baja"]; // one at a time, so melodies never clash
+const SOUNDS = [
+  ["koli", "कोळी गीत", "Koli geet tune", `<path d="M6 40h52l-8 14H16z" fill="#d3222a" ${K}/><path d="M32 6v34" ${K}/><path d="M35 9l19 25H35z" fill="#fdf3d6" ${K}/><path d="M29 14L12 34h17z" fill="#ff9416" ${K}/>`,
+    (c, o, t, s, b, d) => { const n = note(KOLI, s, b); if (n) { pluck(c, o, t, n[0], d * n[1] + 0.15, 0.32); reed(c, o, t, n[0], d * n[1], 0.05); } if (has(s, 0, 6, 8, 14)) tone(c, o, t, has(s, 6, 14) ? 110 : 147, d * 2, 0.3, { type: "triangle" }); if (has(s, 4, 12)) slap(c, o, t, 0.2); }],
+  ["lavani", "लावणी", "Lavani tune", `<path d="M12 18q20-10 40 0v28q-20 10-40 0z" fill="#a11236" ${K}/><path d="M12 18v28M52 18v28" ${K} stroke-width="6"/><path d="M14 22l12 22 12-22 12 22" fill="none" stroke="#ffcf24" stroke-width="3"/>`,
+    (c, o, t, s, b, d) => { const n = note(LAVANI, s, b); if (n) reed(c, o, t, n[0], d * n[1], 0.13); if (s === 0) reed(c, o, t, 147, d * 16, 0.04); if (has(s, 0, 3, 6, 8, 11, 14)) tone(c, o, t, 150, 0.16, 0.38, { to: 95, glide: 0.08 }); if (has(s, 2, 4, 5, 7, 10, 12, 13, 15)) slap(c, o, t, 0.16); }],
+  ["filmi", "फिल्मी धुन", "Retro filmi tune", `<rect x="6" y="18" width="52" height="38" rx="6" fill="#8a4a22" ${K}/><circle cx="22" cy="38" r="10" fill="#fdf3d6" ${K}/><path d="M38 30h14M38 38h14M38 46h14" ${K}/><path d="M18 18L46 5" ${K}/>`,
+    (c, o, t, s, b, d) => { const n = note(FILMI, s, b), root = [147, 117, 131, 147][b % 4], minor = b % 4 === 0 || b % 4 === 3; if (n) [1, 1.005, 0.5].forEach((m) => tone(c, o, t, n[0] * m, d * n[1] + 0.08, 0.13, { type: "sawtooth", lp: 2200, a: 0.07, hold: 1 })); if (has(s, 0, 8)) tone(c, o, t, root / 2 * (s ? 1.5 : 1), d * 6, 0.4, { type: "triangle" }); if (s % 2 === 0) pluck(c, o, t, root * 2 * [1, minor ? 1.189 : 1.26, 1.498, minor ? 1.189 : 1.26][s / 2 % 4], 0.3, 0.09); }],
+  ["banjo", "गणपती बँजो", "Ganpati banjo party", `<circle cx="22" cy="42" r="16" fill="#fdf3d6" ${K}/><path d="M33 31L54 10" ${K} stroke-width="6"/><path d="M14 50L50 14" stroke="#c07130" stroke-width="2"/><path d="M48 6l10 10" ${K}/>`,
+    (c, o, t, s, b, d) => { const n = note(BANJO, s, b); if (n) for (let k = 0; k < n[1]; k++) pluck(c, o, t + k * d, n[0], 0.16, k ? 0.2 : 0.32); if (has(s, 0, 3, 8, 11)) boom(c, o, t, 0.4); if (has(s, 4, 12, 14)) slap(c, o, t, 0.22); }],
+  ["train", "लोकल ट्रेन", "Local train", `<rect x="8" y="12" width="48" height="38" rx="6" fill="#e9e4d4" ${K}/><path d="M8 34h48v8H8z" fill="#7d2b7d"/><path d="M15 19h14v11H15zM35 19h14v11H35z" fill="#24406f"/><path d="M14 56h36" ${K}/>`,
+    (c, o, t, s) => { if (has(s, 0, 1, 8, 9)) { tone(c, o, t, 95, 0.12, 0.7, { to: 55 }); hiss(c, o, t, "bandpass", s % 2 ? 1500 : 1100, 0.09, 0.8, { q: 2 }); } if (s === 0) hiss(c, o, t, "lowpass", 260, 1.6, 0.25, { a: 0.5 }); }],
+  ["taxi", "काली पीली", "Kaali peeli taxi", `<path d="M4 44V34l12-4 10-14h16l10 14 8 3v11z" fill="#17130a" ${K}/><path d="M18 29l9-12h14l9 12z" fill="#ffcf24" ${K}/><path d="M5 36h54" stroke="#ffcf24" stroke-width="3"/><circle cx="18" cy="46" r="7" fill="#fff" ${K}/><circle cx="46" cy="46" r="7" fill="#fff" ${K}/>`,
+    (c, o, t, s, b) => { if (s === 0) tone(c, o, t, 1760, 0.5, 0.16); if (has(s, 6, 7) || (s === 14 && b % 2)) [440, 554].forEach((f) => tone(c, o, t, f, 0.11, 0.2, { type: "square", lp: 1900, a: 0.01, hold: 1 })); }],
+  ["bus", "बेस्ट बस", "BEST bus", `<rect x="6" y="6" width="52" height="46" rx="5" fill="#c8202b" ${K}/><path d="M7 27h50v5H7z" fill="#fdf3d6"/><path d="M12 12h11v11H12zM27 12h11v11H27zM42 12h11v11H42zM27 36h11v9H27zM42 36h11v9H42z" fill="#24406f"/><circle cx="19" cy="53" r="6" fill="#fff" ${K}/><circle cx="45" cy="53" r="6" fill="#fff" ${K}/>`,
+    (c, o, t, s, b, d) => { if (has(s, 0, 2)) [2637, 4100].forEach((f, i) => tone(c, o, t, f, 0.35, 0.16 / (i + 1))); if (has(s, 10, 11, 13)) hiss(c, o, t, "bandpass", 4200, 0.03, 0.5, { q: 3 }); if (s % 4 === 0) tone(c, o, t, 52, d * 3.6, 0.22, { type: "sawtooth", lp: 240, a: 0.05 }); if (s === 14 && b % 2) hiss(c, o, t, "highpass", 2600, 0.4, 0.2, { a: 0.02 }); }],
+  ["vadapav", "वडा पाव", "Vada pav", `<path d="M8 32q0-20 24-20t24 20z" fill="#d98b3a" ${K}/><path d="M6 32h52v8H6z" fill="#3f9a4a" ${K}/><path d="M12 38q20 10 40 0v4H12z" fill="#ffb21c"/><path d="M9 42h46q0 11-9 11H18q-9 0-9-11z" fill="#e8b063" ${K}/><path d="M50 12q8-6 10 2-6 2-10-2z" fill="#2f9e4f" ${K}/>`,
+    (c, o, t, s, b, d) => { if (has(s, 0, 8)) hiss(c, o, t, "highpass", 3600, d * 6, 0.3, { a: 0.02 }); if (has(s, 3, 6, 11, 14)) { tone(c, o, t, 240, 0.08, 0.5, { to: 150 }); hiss(c, o, t, "bandpass", 1300, 0.07, 0.6, { q: 1.2 }); } if (has(s, 4, 5, 12)) hiss(c, o, t, "bandpass", 5200, 0.04, 0.35, { q: 4 }); }],
+  ["rickshaw", "रिक्शा", "Auto rickshaw", `<path d="M8 46V32l12-18h28q8 0 8 9v23z" fill="#17130a" ${K}/><path d="M8 46V34h48v12z" fill="#2f9e4f" ${K}/><circle cx="18" cy="50" r="7" fill="#fff" ${K}/><circle cx="47" cy="50" r="7" fill="#fff" ${K}/>`,
+    (c, o, t, s, b, d) => { for (const k of [0, d / 2]) tone(c, o, t + k, 88, d * 0.42, 0.3, { type: "sawtooth", to: 60, lp: 620, q: 4 }); if (b % 4 === 3 && has(s, 12, 14)) tone(c, o, t, 410, 0.13, 0.22, { type: "square", lp: 1600 }); }],
+  ["dhol", "ढोल ताशा", "Dhol tasha", `<path d="M14 16q18 10 36 0v32q-18 10-36 0z" fill="#d3222a" ${K}/><ellipse cx="32" cy="16" rx="18" ry="6" fill="#fdf3d6" ${K}/><path d="M16 24l12 24 10-24 10 22" fill="none" ${K}/><path d="M50 4L36 14" ${K}/>`,
+    (c, o, t, s) => { if (has(s, 0, 3, 6, 10, 12)) boom(c, o, t, s ? 0.75 : 1); if (has(s, 2, 4, 5, 8, 11, 13, 14, 15)) hiss(c, o, t, "highpass", 2400, 0.07, s % 4 ? 0.2 : 0.38); }],
+  ["handi", "दही हंडी", "Dahi handi", `<path d="M10 6h44M24 6l4 14M40 6l-4 14" fill="none" ${K}/><path d="M22 20h20v5q14 5 14 17 0 16-24 16T8 42q0-12 14-17z" fill="#c4622d" ${K}/><path d="M13 38q19 8 38 0" fill="none" stroke="#fdf3d6" stroke-width="3"/>`,
+    (c, o, t, s, b) => { if (has(s, 0, 3, 6, 8, 11, 14)) { tone(c, o, t, 330, 0.16, s % 8 ? 0.35 : 0.6, { to: 235, glide: 0.05 }); tone(c, o, t, 1180, 0.05, 0.14); } if (b % 4 === 3 && s === 12) { hiss(c, o, t, "bandpass", 2300, 0.35, 0.8, { q: 0.8 }); tone(c, o, t, 2100, 0.4, 0.12, { to: 2900, glide: 0.2, a: 0.03 }); } }],
+  ["chai", "कटिंग चाय", "Cutting chai", `<path d="M18 18h28l-4 38H22z" fill="#c07130" ${K}/><path d="M18 18h28l-1 8H19z" fill="#f3e6cf"/><path d="M26 12q-4-4 0-8M38 12q-4-4 0-8" fill="none" ${K}/>`,
+    (c, o, t, s, b) => { if (has(s, 2, 6, 7, 10, 14)) [2350, 3710, 5480].forEach((f, i) => tone(c, o, t, f * (s % 4 ? 1 : 1.12), 0.3 - i * 0.07, 0.13 / (i + 1))); }],
+  ["tawa", "पाव भाजी", "Pav bhaji tawa", `<ellipse cx="30" cy="40" rx="25" ry="11" fill="#3b3a40" ${K}/><ellipse cx="30" cy="37" rx="16" ry="6" fill="#d9531e"/><path d="M58 12L38 34" ${K} stroke-width="6"/>`,
+    (c, o, t, s) => { if (has(s, 0, 2, 3, 4, 6, 8, 10, 11, 12, 13, 14)) { hiss(c, o, t, "bandpass", 3300, 0.05, s % 4 ? 0.35 : 0.7, { q: 5 }); tone(c, o, t, 1240, 0.07, 0.12, { type: "triangle" }); } if (s === 0) hiss(c, o, t, "highpass", 5200, 1.9, 0.05, { a: 0.3 }); }],
+  ["baja", "बाजा", "Train bhajan baja", `<path d="M8 26h48v28H8z" fill="#8a4a22" ${K}/><path d="M12 26l6-16h34l4 16z" fill="#c98342" ${K}/><path d="M12 38h40v10H12z" fill="#fff" ${K}/><path d="M22 38v10M32 38v10M42 38v10" ${K}/>`,
+    (c, o, t, s, b, d) => { const n = [[0, 3, 2, 1, 2, 4, 3, 2], [3, 4, 5, 4, 3, 2, 1, 0]][b % 2]; if (s % 2 === 0) reed(c, o, t, SCALE[n[s / 2]], d * 2.2, 0.11); if (s === 0) reed(c, o, t, 147, d * 16, 0.06); }],
+  ["bell", "डब्बावाला", "Dabbawala bell", `<rect x="16" y="14" width="32" height="42" rx="5" fill="#d5dbe2" ${K}/><path d="M16 28h32M16 42h32" ${K}/><path d="M22 14q10-14 20 0" fill="none" ${K}/>`,
+    (c, o, t, s) => { if (has(s, 4, 5, 12)) [2093, 2640, 4186].forEach((f, i) => tone(c, o, t, f, 0.5, 0.12 / (i + 1))); }],
+  ["cooker", "कुकर की सीटी", "Pressure cooker", `<path d="M8 28h48v22q0 6-6 6H14q-6 0-6-6z" fill="#c9d0d8" ${K}/><path d="M12 28q20-14 40 0z" fill="#e9edf1" ${K}/><path d="M29 20v-9h6v9" fill="#17130a" ${K}/><path d="M22 8q-4-3 0-6M43 8q4-3 0-6" fill="none" ${K}/>`,
+    (c, o, t, s, b, d) => { if (s % 4 === 2) hiss(c, o, t, "highpass", 6000, 0.12, 0.12); if (b % 2 && s === 8) { hiss(c, o, t, "bandpass", 3000, d * 7, 0.55, { q: 6, a: 0.12 }); tone(c, o, t, 2500, d * 7, 0.07, { to: 2950, glide: 0.25, a: 0.12 }); } }],
+  ["cricket", "गली क्रिकेट", "Gully cricket", `<path d="M38 6l8 5-22 38q-3 6-9 3t-3-10z" fill="#d9a55b" ${K}/><circle cx="48" cy="46" r="8" fill="#d3222a" ${K}/>`,
+    (c, o, t, s) => { if (has(s, 4, 12)) { tone(c, o, t, 760, 0.09, 0.7, { to: 480, type: "triangle" }); hiss(c, o, t, "bandpass", 1900, 0.06, 0.8, { q: 1.5 }); } }],
+  ["crow", "कौवा", "Crow", `<path d="M12 42q0-22 22-24 12-12 18 2l8 6-10 2q0 22-22 24l-20 6z" fill="#23232b" ${K}/><circle cx="44" cy="20" r="2.5" fill="#fff"/><path d="M28 52v8M34 50v8" ${K}/>`,
+    (c, o, t, s, b) => { if (has(s, 6, 9) && b % 2 === 0) { tone(c, o, t, 620, 0.24, 0.28, { type: "sawtooth", to: 430, lp: 1900, q: 6, a: 0.03 }); hiss(c, o, t, "bandpass", 1500, 0.22, 0.3, { q: 3, a: 0.03 }); } }],
+  ["rain", "बारिश", "Monsoon rain", `<path d="M8 32q2-22 24-24 22 2 24 24-6-6-12 0-6-6-12 0-6-6-12 0-6-6-12 0z" fill="#a11236" ${K}/><path d="M32 30v22q0 6 7 5" fill="none" ${K}/>`,
+    (c, o, t, s, b, d) => { if (s % 8 === 0) hiss(c, o, t, "highpass", 1500, d * 14, 0.16, { a: d * 4 }); hiss(c, o, t + Math.random() * d, "bandpass", 2000 + Math.random() * 3000, 0.03, 0.16, { q: 4 }); }],
+  ["sea", "समुंदर", "Marine Drive", `<path d="M4 34q9-14 18 0t18 0 20 0v22H4z" fill="#2f78b7" ${K}/><circle cx="44" cy="14" r="8" fill="#ff9416" ${K}/>`,
+    (c, o, t, s, b, d) => { if (s === 0) hiss(c, o, t, "lowpass", 750, d * 17, 0.5, { a: d * 7 }); if (s === 7) hiss(c, o, t, "bandpass", 2400, d * 10, 0.12, { a: d * 2 }); }],
+];
+const on = new Set(), gains = {}, reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let c, bus, stop, bpm = 88;
+const stepLen = () => 60 / bpm / 4;
+// Which of the 16 steps make a sound: run each one against a stand-in audio context that only notes being used
+let used;
+const probe = new Proxy(() => probe, { get: (_, k) => k === Symbol.toPrimitive ? () => 0 : (k === "createGain" && (used = true), probe), set: () => true });
+const hits = (play, s) => { used = false; for (let bar = 0; bar < 4; bar++) play(probe, probe, 0, s, bar, 0.1); return used; };
+$("pads").innerHTML = SOUNDS.map(([id, hi, en, svg, play], n) => `<button type="button" id="p-${id}" aria-pressed="false"><em aria-hidden="true">${String(n + 1).padStart(2, "0")}</em><svg viewBox="0 0 64 64" aria-hidden="true">${svg}</svg><b lang="hi">${hi}</b><span>${en}</span><div class="leds" aria-hidden="true">${Array.from({ length: 16 }, (_, s) => `<i${hits(play, s) ? ' class="hit"' : ""}></i>`).join("")}</div></button>`).join("");
+const columns = Array.from({ length: 16 }, (_, s) => document.querySelectorAll(`.leds i:nth-child(${s + 1})`));
+let lit = -1;
+function light(s) { // -1 turns the moving column off
+  if (lit >= 0) columns[lit].forEach((i) => i.classList.remove("now"));
+  if ((lit = s) >= 0) columns[s].forEach((i) => i.classList.add("now"));
+}
+let city = true;
+function show(v) {
+  city = v;
+  $("look-board").media = v ? "not all" : "all"; $("look-city").media = v ? "all" : "not all";
+  $("v-board").setAttribute("aria-pressed", String(!v)); $("v-city").setAttribute("aria-pressed", String(v));
+  document.querySelector('meta[name="theme-color"]').content = v ? "#10203f" : "#26231f";
+}
+$("v-city").onclick = () => show(true);
+$("v-board").onclick = () => { show(false); track("awaaz_board"); };
+const tell = () => { $("time").textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }); };
+tell(); setInterval(tell, 5000);
+
+function start() {
+  if (!c) {
+    c = new (window.AudioContext || window.webkitAudioContext)(); bus = master(c);
+  }
+  c.resume();
+  if (!stop) stop = clock(c, stepLen, (t, n) => {
+    for (const [id, , , , play] of SOUNDS) if (on.has(id)) play(c, gains[id], t, n % 16, n >> 4, stepLen());
+    // Sounds are scheduled slightly ahead; the light waits until this one is heard
+    if (!reduced.matches) setTimeout(() => { if (!stop) return;
+      light(n % 16);
+      if (city && n % 4 === 0) on.forEach((id) => $("p-" + id).querySelector("svg").animate([{ transform: "scale(1.16) rotate(-4deg)" }, { transform: "none" }], 220)); // city tiles nod on the beat
+    }, Math.max(0, (t - c.currentTime) * 1000));
+  });
+}
+// City sounds sit well under a tune, and a little lower than before without one
+const vol = (id, ids) => TUNES.includes(id) ? 1 : ids.some((i) => TUNES.includes(i)) ? 0.3 : 0.75;
+const playing = () => on.size ? `${on.size} ${on.size === 1 ? "sound" : "sounds"} playing` : "Shaant. Nothing playing.";
+function set(id, want) {
+  want ? on.add(id) : on.delete(id);
+  if (want) start();
+  // A fresh channel each time: long tails (rain, sea) stay on the old, silenced one
+  if (gains[id]) { const old = gains[id]; delete gains[id]; old.gain.setTargetAtTime(0, c.currentTime, 0.02); setTimeout(() => old.disconnect(), 300); }
+  if (want) { gains[id] = c.createGain(); gains[id].gain.value = vol(id, [...on]); gains[id].connect(bus); }
+  on.forEach((i) => { if (i !== id) gains[i].gain.setTargetAtTime(vol(i, [...on]), c.currentTime, 0.05); });
+  if (want && TUNES.includes(id)) TUNES.forEach((i) => { if (i !== id && on.has(i)) set(i, false); });
+  $("p-" + id).setAttribute("aria-pressed", String(want));
+  document.querySelector(`[data-s="${id}"]`)?.classList.toggle("on", want);
+  $("lights").setAttribute("opacity", Math.min(1, 0.1 + on.size * 0.15));
+  $("platform").classList.toggle("in", on.size > 0); $("platform").classList.toggle("left", !on.size);
+  if (!on.size && stop) { stop(); stop = null; light(-1); }
+  $("quiet").classList.toggle("live", on.size > 0);
+  $("status").textContent = playing(); $("wa").hidden = true;
+}
+for (const [id] of SOUNDS) $("p-" + id).onclick = () => { set(id, !on.has(id)); if (on.has(id)) track("awaaz_" + id); };
+$("review").onclick = () => track("awaaz_review");
+$("quiet").onclick = () => [...on].forEach((id) => set(id, false));
+$("mix").onclick = () => {
+  const pick = (a, n) => a.sort(() => Math.random() - 0.5).slice(0, n);
+  const want = [...pick([...TUNES], 1), ...pick(["dhol", "train", "rickshaw", "handi", "bus"], 1), ...pick(["tawa", "chai", "cricket", "bell", "taxi", "vadapav"], 2), ...pick(["rain", "sea", "crow", "cooker"], 1)];
+  SOUNDS.forEach(([id]) => { if (on.has(id) !== want.includes(id)) set(id, want.includes(id)); });
+  track("awaaz_mix");
+};
+const speed = (v) => { bpm = v; $("wa").hidden = true; $("slow").setAttribute("aria-pressed", String(v === 88)); $("fast").setAttribute("aria-pressed", String(v === 116)); };
+$("slow").onclick = () => speed(88);
+$("fast").onclick = () => speed(116);
+document.addEventListener("visibilitychange", () => { if (c) document.hidden ? c.suspend() : c.resume(); });
+
+// Render four bars offline with the same sound functions, then pack as 16-bit mono WAV
+async function render(ids) {
+  const d = stepLen(), oc = new OfflineAudioContext(1, Math.ceil((d * 64 + 0.6) * 44100), 44100), m = master(oc), ch = {};
+  for (const id of ids) { ch[id] = oc.createGain(); ch[id].gain.value = vol(id, ids); ch[id].connect(m); }
+  for (let n = 0; n < 64; n++) for (const s of SOUNDS) if (ids.includes(s[0])) s[4](oc, ch[s[0]], 0.02 + n * d, n % 16, n >> 4, d);
+  return (await oc.startRendering()).getChannelData(0);
+}
+function wav(pcm) {
+  const v = new DataView(new ArrayBuffer(44 + pcm.length * 2)), str = (p, s) => [...s].forEach((ch, i) => v.setUint8(p + i, ch.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  pcm.forEach((s, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true));
+  return new Blob([v], { type: "audio/wav" });
+}
+// Phones share the clip itself. Browsers can't copy audio, so computers save it, then a WhatsApp button; the visitor attaches it.
+const TEXT = "Meri Mumbai ki awaaz. Make yours: https://aewaz.com/mumbai-ki-awaaz";
+if (phoneShare(new File([""], "t.wav", { type: "audio/wav" }))) $("save").textContent = "Share on WhatsApp";
+$("wa").href = "https://wa.me/?text=" + encodeURIComponent(TEXT);
+$("save").onclick = async () => {
+  if (!on.size) { $("status").textContent = "Pick a few sounds first."; return; }
+  $("status").textContent = "Recording your beat…";
+  const msg = await shareFile(wav(await render([...on])), "mumbai-ki-awaaz.wav", TEXT), saved = msg.startsWith("Saved");
+  $("wa").hidden = !saved;
+  $("status").textContent = saved ? "Saved to your downloads. Open WhatsApp, pick a chat and attach mumbai-ki-awaaz.wav." : msg || playing();
+  track("awaaz_share");
+};
+</script>

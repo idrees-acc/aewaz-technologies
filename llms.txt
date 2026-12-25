@@ -18,6 +18,12 @@
 - [Client testimonials](https://aewaz.com/#testimonials)
 - [Lighthouse scorecard](https://aewaz.com/#proof-title): this site's own scores, measured with Lighthouse 12
 
+## Free games
+
+- [Stuck in Mumbai traffic? Play something](https://aewaz.com/play): both games in one place, free, no sign-up
+- [Horn OK Please](https://aewaz.com/horn-ok-please): what the phrase on Indian trucks means, and a tool to paint a name on a truck, press the horn and share the picture
+- [Mumbai ki Awaaz](https://aewaz.com/mumbai-ki-awaaz): a browser beat maker with 20 Mumbai sounds, including the local train, kaali peeli taxi, BEST bus and dhol tasha
+
 ## Company
 
 - [About](https://aewaz.com/#about): based in Goregaon West, Mumbai; founder from the Dawoodi Bohra community; languages English, Hindi, Gujarati and Marathi; industries include finance and investments, media and streaming, travel and hospitality, events, manufacturing, and food and retail
