@@ -150,7 +150,7 @@ figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(
 .road .bus { transition-delay: .15s; } .road svg:nth-child(2) { transition-delay: .35s; }
 
 /* Side projects: one link per card, stretched over the whole card */
-.plays { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--gap-columns); }
+.plays { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); }
 .play-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
 .play-card .shot { width: 100%; height: clamp(260px, 30vw, 430px); margin-bottom: var(--space-md); }
 .play-card .shot img { object-position: center; transition: transform var(--dur-long) var(--ease-out); }

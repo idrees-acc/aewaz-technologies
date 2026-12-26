@@ -3,6 +3,8 @@
 .views button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: none; color: inherit; font-weight: 700; cursor: pointer; }
 .views button[aria-pressed="true"] { background: #ffcf24; color: #17130a; }
 .views button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+h1 span { display: block; }
+h1 .en { font-size: .52em; line-height: 1.2; }
 .review { display: grid; justify-items: center; gap: 12px; padding: 40px var(--gutter) 24px; text-align: center; color: #fdf3d6; }
 .review h2 { color: inherit; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.3; }
 .review p { max-width: 46ch; }
@@ -53,7 +55,7 @@ h1 { max-width: none; font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1.3;
 .platform.in svg { transform: none; }
 .platform:not(.in).left svg { transform: translateX(150vw); transition-timing-function: cubic-bezier(.6, 0, .9, .5); }
 @media (max-width: 47rem) {
-  .sign { border-width: 6px; } .top { flex-wrap: nowrap; gap: 12px; padding: 8px 14px 4px; } h1 { font-size: 2.1rem; } .time { font-size: 1.5rem; } .say { padding: 8px 14px; } .say .name { display: none; }
+  .sign { border-width: 6px; } .top { flex-wrap: nowrap; gap: 12px; padding: 8px 14px 4px; } h1 { font-size: 2.1rem; } .time { font-size: 1.5rem; } .say { padding: 8px 14px; }
   .pads { padding: 0 4px 4px; }
   .pads button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; min-height: 62px; padding: 6px 10px 9px; }
   .pads em { display: none; } .pads b { font-size: 1.3rem; } .leds { grid-column: 1 / -1; width: 100%; gap: 4px; }
@@ -66,11 +68,13 @@ h1 { max-width: none; font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: 1.3;
 body { background: #10203f; color: #fdf3d6; }
 .play { max-width: 1180px; margin: auto; padding: 0 var(--gutter) 24px; }
 .sign { display: flex; flex-direction: column; }
-.top { order: 1; position: relative; width: fit-content; max-width: 100%; margin: 0 auto -34px; z-index: 1; padding: 12px 36px 14px; background: #ffcf24; color: #17130a; border: 5px solid #17130a; border-radius: 8px; text-align: center; }
+.top { order: 1; position: relative; width: fit-content; max-width: 100%; margin: 0 auto -34px; z-index: 1; padding: 0; overflow: hidden; background: #17130a; color: #17130a; border: 5px solid #17130a; border-radius: 8px; text-align: center; }
 .scene { order: 2; } .keys { order: 3; } .say { order: 4; } .pads { order: 5; }
 .time, .leds, .pads em, .platform { display: none; }
 .say { text-align: center; font-weight: 600; } .say p { max-width: none; }
 h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
+.hi { padding: .12em .6em .1em; background: #ffcf24; }
+h1 .en { padding: .35em .6em .4em; color: #ffcf24; }
 .scene { display: block; width: 100%; height: clamp(230px, 38vw, 430px); border-radius: 16px; background: #1b3260; }
 .scene .s { opacity: 0; transition: opacity .5s; }
 .scene .s.on { opacity: 1; }
@@ -100,7 +104,7 @@ h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
 @media (max-width: 60rem) { .pads button { grid-template-columns: 44px minmax(0, 1fr); gap: 0 8px; padding: 8px; } .pads svg { width: 44px; height: 44px; } .pads b { font-size: 1.1875rem; } }
 @media (max-width: 47rem) {
   .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pads button { min-height: 72px; } .pads span { font-size: .8125rem; }
-  .top { padding: 8px 20px; } .scene { height: 210px; }
+  .scene { height: 210px; }
 }
 </style>
 <a class="skip" href="#main">Skip to content</a>
@@ -112,7 +116,7 @@ h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
     <button id="v-board" type="button" aria-pressed="false">Station board</button>
   </div>
   <div class="sign">
-    <div class="top"><h1 class="led" lang="hi">मुंबई की आवाज़</h1><p class="time led"><span class="sr-only">Time </span><time id="time">--:--</time></p></div>
+    <div class="top"><h1 class="led"><span class="hi" lang="hi">मुंबई की आवाज़</span> <span class="en">Mumbai ki Awaaz</span></h1><p class="time led"><span class="sr-only">Time </span><time id="time">--:--</time></p></div>
     <svg class="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <pattern id="win" width="26" height="34" patternUnits="userSpaceOnUse"><rect x="7" y="9" width="11" height="14" fill="#ffd66b" /></pattern>
@@ -138,7 +142,7 @@ h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
     <g class="s" data-s="sea" style="--an:sea 4s"><path class="mv" d="M-60 424V416q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V440H-60z" fill="#2f78b7" /></g>
     <g class="s" data-s="rain" style="--an:rain .5s"><rect class="mv" x="-20" y="-90" width="1260" height="540" fill="url(#drop)" /></g>
   </svg>
-    <div class="say"><p><span class="name">Mumbai ki Awaaz. </span>Pick a tune, then add city sounds.</p><p id="status" role="status">Shaant. Nothing playing.</p></div>
+    <div class="say"><p>Pick a tune, then add city sounds.</p><p id="status" role="status">Shaant. Nothing playing.</p></div>
     <div class="pads" id="pads" role="group" aria-label="Mumbai sounds"></div>
     <div class="keys">
       <button class="main" id="mix" type="button">Surprise me</button>
@@ -156,16 +160,18 @@ h1 { max-width: none; font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.1; }
 </svg></div>
 <section class="answers" aria-label="About Mumbai ki Awaaz">
   <h2>What is Mumbai ki Awaaz?</h2>
-  <p>Mumbai ki Awaaz, “the sound of Mumbai”, is a free beat maker that runs in your browser. It has 20 sounds from the city: 5 tunes and 15 street sounds that stay in time with each other.</p>
+  <p>Mumbai ki Awaaz (<span lang="hi">मुंबई की आवाज़</span>, “the sound of Mumbai”) is a free online beat maker built from Mumbai street sounds. It has 20 sounds, 5 tunes and 15 from the city, and they all stay in time with each other. It runs in your browser, with no app and no sign-up.</p>
   <h2>Which Mumbai sounds can I use?</h2>
   <dl>
     <div><dt>Tunes</dt><dd>Koli geet, Lavani, retro filmi, Ganpati banjo party and train bhajan baja</dd></div>
-    <div><dt>On the move</dt><dd>Local train, kaali peeli taxi, BEST bus, auto rickshaw and dabbawala bell</dd></div>
-    <div><dt>Food</dt><dd>Vada pav, cutting chai, pav bhaji tawa and pressure cooker</dd></div>
-    <div><dt>City life</dt><dd>Dhol tasha, dahi handi, gully cricket, crow, monsoon rain and Marine Drive</dd></div>
+    <div><dt>On the move</dt><dd>The local train’s double clack over the rails, a kaali peeli taxi’s meter and horn, the BEST bus conductor’s bell, an auto rickshaw engine and the dabbawala bell</dd></div>
+    <div><dt>Food</dt><dd>Vada pav sizzling in oil, cutting chai glasses clinking, the tap of a pav bhaji tawa and a pressure cooker whistle</dd></div>
+    <div><dt>City life</dt><dd>Dhol tasha, a dahi handi that breaks every fourth bar, bat on ball in gully cricket, a crow, monsoon rain and the waves at Marine Drive</dd></div>
   </dl>
   <h2>How do I make a beat?</h2>
-  <p>Tap one tune, then add city sounds on top. Choose Slow local or Fast local for the speed, or tap Surprise me for a random mix. Save the clip and send it on WhatsApp.</p>
+  <p>Tap one tune, then add city sounds on top. Choose Slow local (88 beats a minute) or Fast local (116) for the speed, or tap Surprise me for a random mix.</p>
+  <h2>How do I share my beat?</h2>
+  <p>Your beat is saved as a WAV clip of about 9 to 12 seconds. Phones that can share audio send it straight to WhatsApp. On a computer it goes to your downloads, ready to attach.</p>
   <h2>Are these real recordings or songs?</h2>
   <p>No. We wrote the tunes ourselves in each style, and your browser makes every sound as you play.</p>
 </section>
