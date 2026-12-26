@@ -26,7 +26,7 @@
 
 ## Company
 
-- [About](https://aewaz.com/#about): based in Goregaon West, Mumbai; languages English, Hindi, Gujarati and Marathi; industries include finance and investments, media and streaming, travel and hospitality, events, manufacturing, and food and retail
+- [About](https://aewaz.com/#about): based in Goregaon West, Mumbai; founder from the Dawoodi Bohra community; languages English, Hindi, Gujarati and Marathi; industries include finance and investments, media and streaming, travel and hospitality, events, manufacturing, and food and retail
 - [Contact](https://aewaz.com/#contact): phone +91 79775 78589, email aewaztechnologies@gmail.com, office 502, Corporate Arena, Sitaram Patkar Rd, Piramal Nagar, Goregaon West, Mumbai 400104
 - [Privacy Policy](https://aewaz.com/privacy-policy)
 
@@ -41,7 +41,7 @@
 ## Key facts
 
 - The name is spelled A-E-W-A-Z (not Awaz, Aewas, Aiwaz or Ewaz); also called Aewaz or Aewaz Tech; the official website is https://aewaz.com
-- Founded 2024
+- Founded 2024; the founder has 12+ years of engineering on high-traffic, regulated platforms, including security work for a non-banking finance company (NBFC)
 - 6 client sites live, 3 in UAT
 - aewaz.com scores 100 in all four Lighthouse categories (Lighthouse 12)
 - [Frequently asked questions](https://aewaz.com/#faq)
